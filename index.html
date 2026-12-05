@@ -766,7 +766,7 @@
             </div>
 
             <div class="flex items-center gap-2">
-              <button onclick="muatSemuaDataAdmin()" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+              <button onclick="muatSemuaDataAdmin(true, this)" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
                 Muat Ulang
               </button>
               <button onclick="eksporExcelPerizinan()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">
@@ -837,7 +837,7 @@
               placeholder="Cari ID, NIK, nama, atau pelatihan..."
               class="w-full sm:w-80 px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#12559c]"
             >
-            <button onclick="muatSemuaDataAdmin()" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+            <button onclick="muatSemuaDataAdmin(true, this)" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
               Muat Ulang
             </button>
           </div>
@@ -1953,11 +1953,12 @@
       }
     }
 
-    function muatSemuaDataAdmin(tampilkanAlert) {
-      var btnSync = document.getElementById("btnSinkronDataAdmin");
+    function muatSemuaDataAdmin(tampilkanAlert, triggerBtn) {
+      var btnSync = triggerBtn || document.getElementById("btnSinkronDataAdmin");
+      var originalBtnText = btnSync ? btnSync.textContent : "Sinkron Data";
       if (btnSync && tampilkanAlert) {
         btnSync.disabled = true;
-        btnSync.textContent = "Menyinkronkan...";
+        btnSync.textContent = "Memuat ulang...";
       }
 
       var refreshViews = function() {
@@ -1976,11 +1977,11 @@
             refreshViews();
             if (btnSync && tampilkanAlert) {
               btnSync.disabled = false;
-              btnSync.textContent = "Sinkron Data";
+              btnSync.textContent = originalBtnText;
               Swal.fire({
                 icon: "success",
-                title: "Sinkronisasi Berhasil!",
-                text: "Seluruh data peserta, perizinan, aktivitas keputusan, dan pengaturan terbaru telah dimuat dari Google Sheets.",
+                title: "Data Berhasil Dimuat Ulang!",
+                text: "Seluruh data peserta, perizinan, aktivitas keputusan, dan pengaturan terbaru telah disinkronkan dari Google Sheets.",
                 confirmButtonColor: "#0f172a",
                 timer: 2600
               });
@@ -1989,19 +1990,17 @@
         };
 
         google.script.run.withSuccessHandler(function(res) {
-          statePerizinan = res || [];
-          checkSelesaiSemua();
-        }).withFailureHandler(checkSelesaiSemua).getLogPerizinan();
-
-        google.script.run.withSuccessHandler(function(res) {
           statePeserta = res || [];
           checkSelesaiSemua();
         }).withFailureHandler(checkSelesaiSemua).getDataPeserta();
 
         google.script.run.withSuccessHandler(function(res) {
-          if (res && res.pejabat) {
-            terapkanKonfigurasiDariServer(res);
-          }
+          statePerizinan = res || [];
+          checkSelesaiSemua();
+        }).withFailureHandler(checkSelesaiSemua).getLogPerizinan();
+
+        google.script.run.withSuccessHandler(function(res) {
+          terapkanKonfigurasiDariServer(res);
           checkSelesaiSemua();
         }).withFailureHandler(checkSelesaiSemua).getDataPejabat();
 
@@ -2013,10 +2012,10 @@
         refreshViews();
         if (btnSync && tampilkanAlert) {
           btnSync.disabled = false;
-          btnSync.textContent = "Sinkron Data";
+          btnSync.textContent = originalBtnText;
           Swal.fire({
             icon: "success",
-            title: "Sinkronisasi Berhasil!",
+            title: "Data Berhasil Dimuat Ulang!",
             text: "Seluruh data dashboard telah diperbarui.",
             confirmButtonColor: "#0f172a",
             timer: 2200
