@@ -285,7 +285,6 @@
          HALAMAN 1: BERANDA UTAMA (HERO + ALUR + CTA)
          ===================================================================== -->
     <main id="pageBeranda" class="flex-1">
-      <!-- HERO SECTION -->
       <section class="hero-grid-bg border-b border-slate-200/70 py-12 sm:py-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div class="lg:col-span-7 space-y-6">
@@ -321,7 +320,6 @@
             </div>
           </div>
 
-          <!-- Kartu Kanan: Gambaran Layanan -->
           <div class="lg:col-span-5">
             <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 p-6 sm:p-8 space-y-6">
               <div class="flex items-center justify-between">
@@ -339,7 +337,7 @@
                   <div class="w-8 h-8 rounded-xl bg-sky-100 text-[#12559c] font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">01</div>
                   <div>
                     <div class="text-sm font-bold text-slate-900">Identifikasi Peserta</div>
-                    <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Masukkan 16 digit NIK atau ID Peserta terdaftar untuk menarik profil pelatihan otomatis.</p>
+                    <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Masukkan 16 digit NIK atau ID Peserta terdaftar lalu tekan Enter untuk menarik profil otomatis.</p>
                   </div>
                 </div>
 
@@ -369,7 +367,6 @@
         </div>
       </section>
 
-      <!-- ALUR PERIZINAN -->
       <section id="alurSection" class="py-16 sm:py-20 bg-slate-50/70">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
           <div class="max-w-xl space-y-2">
@@ -400,7 +397,6 @@
         </div>
       </section>
 
-      <!-- CTA BANNER -->
       <section class="py-12 sm:py-16 bg-white">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
           <div class="rounded-3xl bg-[#0f172a] p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl relative overflow-hidden">
@@ -418,7 +414,7 @@
     </main>
 
     <!-- =====================================================================
-         HALAMAN 2: RIWAYAT SAYA (VERIFIKASI 16 DIGIT NIK)
+         HALAMAN 2: RIWAYAT SAYA (VERIFIKASI 16 DIGIT NIK + TEKAN ENTER)
          ===================================================================== -->
     <main id="pageRiwayat" class="hidden flex-1">
       <section class="hero-grid-bg border-b border-slate-200/70 py-10 sm:py-14">
@@ -438,7 +434,6 @@
 
       <section class="py-10 sm:py-14">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Kiri: Verifikasi Peserta -->
           <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6">
             <div class="flex items-start gap-3.5">
               <div class="w-11 h-11 rounded-2xl bg-sky-50 text-[#12559c] flex items-center justify-center font-extrabold text-sm shrink-0">
@@ -460,13 +455,14 @@
                 type="text"
                 id="inputNikRiwayat"
                 maxlength="16"
-                placeholder="Masukkan 16 digit NIK"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();periksaRiwayatByNik();}"
+                placeholder="Masukkan 16 digit NIK lalu tekan Enter"
                 class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#12559c] focus:border-transparent"
               >
               <p class="text-[11px] text-slate-400">Contoh: 3322194305050001 (16 digit angka sesuai KTP/KK).</p>
             </div>
 
-            <button onclick="periksaRiwayatByNik()" class="w-full py-3.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            <button id="btnPeriksaRiwayat" onclick="periksaRiwayatByNik()" class="w-full py-3.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
               Periksa Riwayat
             </button>
 
@@ -475,7 +471,6 @@
             </div>
           </div>
 
-          <!-- Kanan: Daftar Riwayat -->
           <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 shadow-sm min-h-[360px] flex flex-col">
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
@@ -493,7 +488,7 @@
               </div>
               <div class="text-base font-extrabold text-slate-900">Riwayat belum ditampilkan</div>
               <p class="text-xs text-slate-500 max-w-sm leading-relaxed">
-                Masukkan 16 digit NIK Anda pada kolom verifikasi di sebelah kiri untuk menampilkan riwayat perizinan.
+                Masukkan 16 digit NIK Anda pada kolom verifikasi di sebelah kiri lalu tekan Enter untuk menampilkan riwayat perizinan.
               </p>
               <button onclick="tampilkanContohRiwayatDemo()" class="mt-2 px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
                 Lihat contoh tampilan
@@ -505,7 +500,7 @@
     </main>
 
     <!-- =====================================================================
-         HALAMAN 3: OTORISASI ADMIN (LOGIN)
+         HALAMAN 3: OTORISASI ADMIN (LOGIN + MENDUKUNG ENTER)
          ===================================================================== -->
     <main id="pageLoginAdmin" class="hidden flex-1 login-gradient-bg flex items-center justify-center p-4 sm:p-8">
       <div class="w-full max-w-md bg-white rounded-3xl border-t-4 border-t-[#12559c] border border-slate-200/80 shadow-xl p-7 sm:p-9 space-y-6">
@@ -528,7 +523,8 @@
               type="text"
               id="adminUsername"
               required
-              placeholder="Masukkan ID pengguna (admin)"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();prosesLoginAdmin(event);}"
+              placeholder="Masukkan ID pengguna"
               class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#12559c]"
             >
           </div>
@@ -539,12 +535,13 @@
               type="password"
               id="adminPassword"
               required
+              onkeydown="if(event.key==='Enter'){event.preventDefault();prosesLoginAdmin(event);}"
               placeholder="Masukkan kata sandi"
               class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#12559c]"
             >
           </div>
 
-          <button type="submit" class="w-full py-3.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-sm font-bold shadow-md transition">
+          <button type="submit" id="btnLoginAdmin" class="w-full py-3.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-sm font-bold shadow-md transition">
             Masuk Sistem
           </button>
         </form>
@@ -590,10 +587,8 @@
        DASHBOARD ADMIN TERPADU (SIDEBAR KIRI COLLAPSIBLE + HAMBURGER + KONTEN KANAN)
        ======================================================================= -->
   <div id="adminDashboardWrapper" class="hidden min-h-screen flex bg-[#f8fafc]">
-    <!-- Backdrop Mobile Drawer -->
     <div id="adminSidebarBackdrop" onclick="toggleAdminSidebar()" class="hidden fixed inset-0 z-30 bg-slate-900/50 backdrop-blur-xs lg:hidden"></div>
 
-    <!-- SIDEBAR KIRI GELAP -->
     <aside id="adminSidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-[#0f172a] text-slate-300 flex flex-col justify-between shrink-0 transition-all duration-300 -translate-x-full lg:translate-x-0 overflow-hidden">
       <div class="p-5 space-y-6">
         <div class="flex items-center gap-3 pb-4 border-b border-slate-800">
@@ -629,7 +624,7 @@
           </button>
 
           <button id="menuAdminPejabat" onclick="gantiTabAdmin('pejabat')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800/70 hover:text-white text-left leading-snug transition">
-            <span>Pengaturan Penandatangan Surat</span>
+            <span>Pengaturan Sistem &amp; Surat</span>
           </button>
         </div>
       </div>
@@ -650,9 +645,7 @@
       </div>
     </aside>
 
-    <!-- AREA KONTEN KANAN ADMIN -->
     <div class="flex-1 flex flex-col min-w-0">
-      <!-- Top Header Admin dengan Tombol Hamburger -->
       <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200/80 px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <button
@@ -671,59 +664,50 @@
         </div>
 
         <div class="flex items-center gap-2.5">
-          <button onclick="muatSemuaDataAdmin()" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+          <button id="btnSinkronDataAdmin" onclick="muatSemuaDataAdmin(true)" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
             Sinkron Data
           </button>
         </div>
       </header>
 
-      <!-- ===================================================================
-           TAB 1: IKHTISAR ADMINISTRASI (DASHBOARD)
-           =================================================================== -->
+      <!-- TAB 1: IKHTISAR ADMINISTRASI (DASHBOARD) -->
       <main id="adminTabDashboard" class="p-6 sm:p-10 space-y-6">
-        <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div class="text-[11px] font-extrabold tracking-widest text-[#12559c] uppercase">IKHTISAR ADMINISTRASI</div>
             <h1 class="text-3xl font-extrabold text-slate-900 mt-1">Dashboard</h1>
             <p class="text-xs sm:text-sm text-slate-500 mt-1">Ringkasan pengajuan dan keputusan yang tercatat di Google Sheets.</p>
           </div>
-          <span class="px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
-            SURAT PDF A4 (2 RANGKAP)
-          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">SURAT PDF A4</span>
         </div>
 
         <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-900 leading-relaxed">
-          <strong>Integrasi:</strong> Daftar pengajuan dan status sudah terhubung ke Google Sheets. Surat PDF 2 rangkap (Atas untuk Arsip Asrama, Bawah untuk Pegangan Peserta + kolom Security) dapat langsung diunduh setelah pengajuan disetujui.
+          <strong>Integrasi:</strong> Daftar pengajuan dan status sudah terhubung ke Google Sheets. Surat PDF dapat dibuat setelah pengajuan disetujui dan dilengkapi QR-Code pejabat aktif.
         </div>
 
-        <!-- 4 Kartu Metrik -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm space-y-2">
-            <div class="text-xs font-bold text-slate-500">Total Pengajuan</div>
-            <div id="statTotalIzin" class="text-3xl font-extrabold text-slate-900">0</div>
-            <div class="text-[11px] text-slate-400">Seluruh permohonan</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+          <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500">Total Pengajuan</div>
+            <div id="statTotalIzin" class="text-3xl font-extrabold text-slate-900 mt-2">0</div>
+            <div class="text-[11px] text-slate-400 mt-1">Seluruh permohonan</div>
           </div>
-
-          <div class="bg-amber-50/70 rounded-3xl border border-amber-200/80 p-6 shadow-sm space-y-2">
-            <div class="text-xs font-bold text-amber-800">Menunggu</div>
-            <div id="statMenungguIzin" class="text-3xl font-extrabold text-amber-950">0</div>
-            <div class="text-[11px] text-amber-700">Perlu ditinjau admin</div>
+          <div class="bg-amber-50/80 rounded-3xl border border-amber-200/70 p-6 shadow-sm">
+            <div class="text-xs font-semibold text-amber-800">Menunggu</div>
+            <div id="statMenungguIzin" class="text-3xl font-extrabold text-amber-900 mt-2">0</div>
+            <div class="text-[11px] text-amber-700 mt-1">Perlu ditinjau admin</div>
           </div>
-
-          <div class="bg-emerald-50/70 rounded-3xl border border-emerald-200/80 p-6 shadow-sm space-y-2">
-            <div class="text-xs font-bold text-emerald-800">Disetujui</div>
-            <div id="statDisetujuiIzin" class="text-3xl font-extrabold text-emerald-950">0</div>
-            <div class="text-[11px] text-emerald-700">Surat dapat dicetak/diunduh</div>
+          <div class="bg-emerald-50/80 rounded-3xl border border-emerald-200/70 p-6 shadow-sm">
+            <div class="text-xs font-semibold text-emerald-800">Disetujui</div>
+            <div id="statDisetujuiIzin" class="text-3xl font-extrabold text-emerald-900 mt-2">0</div>
+            <div class="text-[11px] text-emerald-700 mt-1">Surat dapat dicetak</div>
           </div>
-
-          <div class="bg-rose-50/70 rounded-3xl border border-rose-200/80 p-6 shadow-sm space-y-2">
-            <div class="text-xs font-bold text-rose-800">Ditolak</div>
-            <div id="statDitolakIzin" class="text-3xl font-extrabold text-rose-950">0</div>
-            <div class="text-[11px] text-rose-700">Tidak disetujui</div>
+          <div class="bg-rose-50/80 rounded-3xl border border-rose-200/70 p-6 shadow-sm">
+            <div class="text-xs font-semibold text-rose-800">Ditolak</div>
+            <div id="statDitolakIzin" class="text-3xl font-extrabold text-rose-900 mt-2">0</div>
+            <div class="text-[11px] text-rose-700 mt-1">Tidak disetujui</div>
           </div>
         </div>
 
-        <!-- 2 Panel Bawah -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-7 shadow-sm space-y-4">
             <div class="flex items-center justify-between">
@@ -741,18 +725,16 @@
           <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-7 shadow-sm space-y-4">
             <div>
               <h2 class="text-base font-bold text-slate-900">Aktivitas Keputusan</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Keputusan yang dibuat selama sesi halaman ini dibuka.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Riwayat keputusan admin yang tercatat pada sheet <strong>Log Aktivitas</strong>.</p>
             </div>
-            <div id="listAktivitasKeputusan" class="pt-2 space-y-2.5 text-xs text-slate-500">
-              Belum ada keputusan selama halaman ini dibuka.
+            <div id="listAktivitasKeputusan" class="pt-2 space-y-2.5 text-xs text-slate-500 max-h-72 overflow-y-auto pr-1">
+              Memuat log aktivitas keputusan...
             </div>
           </div>
         </div>
       </main>
 
-      <!-- ===================================================================
-           TAB 2: PENGELOLAAN IZIN (PENGAJUAN IZIN)
-           =================================================================== -->
+      <!-- TAB 2: PENGELOLAAN IZIN (PENGAJUAN IZIN) -->
       <main id="adminTabPengajuan" class="hidden p-6 sm:p-10 space-y-6">
         <div>
           <div class="text-[11px] font-extrabold tracking-widest text-[#12559c] uppercase">PENGELOLAAN IZIN</div>
@@ -779,6 +761,7 @@
                 <option value="Menunggu Persetujuan">Menunggu Persetujuan</option>
                 <option value="Disetujui">Disetujui</option>
                 <option value="Ditolak">Ditolak</option>
+                <option value="Non Aktif">Non Aktif</option>
               </select>
             </div>
 
@@ -786,8 +769,11 @@
               <button onclick="muatSemuaDataAdmin()" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
                 Muat Ulang
               </button>
-              <button onclick="eksporCsvPerizinan()" class="px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
-                Ekspor CSV
+              <button onclick="eksporExcelPerizinan()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">
+                Ekspor Excel
+              </button>
+              <button onclick="eksporPdfPerizinan()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition">
+                Ekspor PDF
               </button>
             </div>
           </div>
@@ -813,22 +799,17 @@
         </div>
       </main>
 
-      <!-- ===================================================================
-           TAB 3: DIREKTORI PESERTA (DATA PESERTA)
-           =================================================================== -->
+      <!-- TAB 3: DIREKTORI PESERTA (CRUD LENGKAP DATA PESERTA) -->
       <main id="adminTabPeserta" class="hidden p-6 sm:p-10 space-y-6">
         <div>
-          <div class="text-[11px] font-extrabold tracking-widest text-[#12559c] uppercase">DIREKTORI PESERTA</div>
+          <div class="text-[11px] font-extrabold tracking-widest text-[#12559c] uppercase">DIREKTORI PESERTA (CRUD)</div>
           <h1 class="text-3xl font-extrabold text-slate-900 mt-1">Data Peserta</h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">Kelola identitas peserta asrama yang tersinkron ke Google Sheets.</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Tambah, ubah, atau hapus identitas peserta asrama yang tersinkron langsung ke Google Sheets.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
-          <button onclick="bukaModalTambahPeserta()" class="px-5 py-2.5 rounded-xl bg-[#12559c] hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition">
+          <button onclick="bukaModalFormPeserta(null)" class="px-5 py-2.5 rounded-xl bg-[#12559c] hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition">
             + Tambah Peserta
-          </button>
-          <button onclick="downloadTemplatePesertaCsv()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition">
-            Download Template CSV
           </button>
         </div>
 
@@ -871,31 +852,30 @@
                   <th class="py-3 px-3">Pelatihan</th>
                   <th class="py-3 px-3">Nomor HP</th>
                   <th class="py-3 px-3">Status</th>
+                  <th class="py-3 px-3 text-right">Aksi CRUD</th>
                 </tr>
               </thead>
               <tbody id="tbodyPesertaAdmin" class="divide-y divide-slate-100 text-xs">
-                <tr><td colspan="6" class="py-8 text-center text-slate-400">Memuat data peserta...</td></tr>
+                <tr><td colspan="7" class="py-8 text-center text-slate-400">Memuat data peserta...</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </main>
 
-      <!-- ===================================================================
-           TAB 4: ARSIP PERIZINAN (SURAT IZIN)
-           =================================================================== -->
+      <!-- TAB 4: ARSIP PERIZINAN (SURAT IZIN + STATUS & AKSI NON AKTIF) -->
       <main id="adminTabSurat" class="hidden p-6 sm:p-10 space-y-6">
         <div>
           <div class="text-[11px] font-extrabold tracking-widest text-[#12559c] uppercase">ARSIP PERIZINAN</div>
           <h1 class="text-3xl font-extrabold text-slate-900 mt-1">Surat Izin</h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">Pratinjau surat izin dalam format A4 (2 rangkap atas-bawah) atau langsung unduh sebagai file PDF.</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Pratinjau surat izin format A4 (2 rangkap), unduh PDF, dan kelola masa aktif surat izin peserta.</p>
         </div>
 
         <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-5">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg font-bold text-slate-900">Siap Dicetak & Diunduh</h2>
-              <p class="text-xs text-slate-500 mt-1">Alur: Pratinjau A4 / Unduh PDF (satu halaman A4 terbagi 2 rangkap dilengkapi kolom Security).</p>
+              <h2 class="text-lg font-bold text-slate-900">Daftar Arsip Surat Izin</h2>
+              <p class="text-xs text-slate-500 mt-1">Surat dengan tanggal masuk yang telah melewati hari ini otomatis ditandai <strong>Melewati Tanggal Masuk</strong> dan dapat dinonaktifkan atau diaktifkan kembali.</p>
             </div>
             <span class="px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">FORMAT A4 (2 RANGKAP)</span>
           </div>
@@ -906,14 +886,12 @@
         </div>
       </main>
 
-      <!-- ===================================================================
-           TAB 5: PENGATURAN PENANDATANGAN SURAT (DATA PEJABAT + QR CODE)
-           =================================================================== -->
+      <!-- TAB 5: PENGATURAN PENANDATANGAN SURAT & KONSTANTA SISTEM -->
       <main id="adminTabPejabat" class="hidden p-6 sm:p-10 space-y-6">
         <div>
-          <div class="text-[11px] font-extrabold tracking-widest text-[#12559c] uppercase">DIREKTORI PEJABAT</div>
-          <h1 class="text-3xl font-extrabold text-slate-900 mt-1">Data Pejabat</h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">Kelola identitas pejabat penanggung jawab dan buat QR-Code untuk kebutuhan tanda tangan surat izin.</p>
+          <div class="text-[11px] font-extrabold tracking-widest text-[#12559c] uppercase">KONFIGURASI TERPUSAT (SHEET PENGATURAN)</div>
+          <h1 class="text-3xl font-extrabold text-slate-900 mt-1">Pengaturan Sistem &amp; Penandatangan</h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">Seluruh pengaturan aplikasi tersimpan langsung pada Sheet <strong>Pengaturan</strong> di Google Sheets.</p>
         </div>
 
         <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
@@ -923,7 +901,7 @@
             <p class="text-xs text-slate-500 mt-1">Pilih pejabat yang akan menjadi penandatangan pada Surat Izin.</p>
           </div>
 
-          <div class="space-y-2 max-w-2xl">
+          <div class="space-y-2 max-w-3xl">
             <label class="block text-xs font-bold text-slate-700">Pilih Pejabat Penandatangan</label>
             <select
               id="selectPejabatAktif"
@@ -932,8 +910,7 @@
             ></select>
           </div>
 
-          <!-- Kartu Pratinjau Identitas + QR Code -->
-          <div class="max-w-2xl rounded-2xl border border-slate-200 bg-slate-50/70 p-6 space-y-4">
+          <div class="max-w-3xl rounded-2xl border border-slate-200 bg-slate-50/70 p-6 space-y-4">
             <div class="text-xs font-extrabold text-slate-800">Pratinjau Identitas</div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -957,15 +934,99 @@
             </div>
           </div>
 
-          <div class="flex flex-col items-center sm:items-start gap-2">
+          <div class="pt-4 border-t border-slate-200/80 space-y-4 max-w-3xl">
+            <div>
+              <div class="text-[11px] font-extrabold tracking-widest text-[#12559c] uppercase">PARAMETER SISTEM &amp; KEAMANAN</div>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Konstanta Aplikasi</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700">ID Pengguna Admin</label>
+                <input
+                  type="text"
+                  id="inputCfgAdminUser"
+                  placeholder="admin"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#12559c]"
+                >
+              </div>
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700">Kata Sandi Admin</label>
+                <input
+                  type="text"
+                  id="inputCfgAdminPass"
+                  placeholder="bbpvp2026"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#12559c]"
+                >
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700">Nomor WhatsApp Admin Asrama</label>
+                <input
+                  type="text"
+                  id="inputWaAdminAsrama"
+                  placeholder="Contoh: 6281329847374"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#12559c]"
+                >
+              </div>
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700">Maksimal Kuota Izin per Peserta</label>
+                <input
+                  type="number"
+                  id="inputCfgMaxIzin"
+                  min="1"
+                  max="20"
+                  placeholder="2"
+                  class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#12559c]"
+                >
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold text-slate-700">Catatan Aturan Jam Malam pada Surat Izin</label>
+              <input
+                type="text"
+                id="inputCfgJamMalam"
+                placeholder="Peserta wajib berada di asrama pada hari Minggu malam maksimal pukul 21.00 WIB."
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#12559c]"
+              >
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold text-slate-700">ID Spreadsheet Database (Google Sheets)</label>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <input
+                  type="text"
+                  id="inputCfgSpreadsheetId"
+                  oninput="updateLinkBukaDatabase(this.value)"
+                  placeholder="Masukkan ID Spreadsheet Google Sheets (contoh: 1N_r4xtGxULzZnbis6f6KyqAuY6aNHvaWgmCSlIyrfsk)"
+                  class="flex-1 w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#12559c]"
+                >
+                <a
+                  id="btnBukaDatabaseSpreadsheet"
+                  href="https://docs.google.com/spreadsheets/d/1N_r4xtGxULzZnbis6f6KyqAuY6aNHvaWgmCSlIyrfsk/edit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center justify-center gap-2 shrink-0 whitespace-nowrap"
+                >
+                  <span>Buka Database</span>
+                  <span>&#8599;</span>
+                </a>
+              </div>
+              <p class="text-[11px] text-slate-400">ID diambil dari URL Google Sheets di antara <code>/d/</code> dan <code>/edit</code>, otomatis tersimpan ke Sheet <strong>Pengaturan</strong> dan memperbarui tombol <strong>Buka Database</strong> di sampingnya.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center sm:items-start gap-2 pt-2">
             <button onclick="simpanPejabatAktifKeServer()" class="px-6 py-3 rounded-xl bg-[#12559c] hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
-              Simpan Pengaturan
+              Simpan Semua Pengaturan
             </button>
-            <p class="text-[11px] text-slate-400">Pengaturan penandatangan yang aktif akan digunakan pada penerbitan Surat Izin berikutnya.</p>
+            <p class="text-[11px] text-slate-400">Seluruh perubahan langsung disimpan ke Sheet <strong>Pengaturan</strong> dan berlaku otomatis untuk seluruh sesi.</p>
           </div>
         </div>
 
-        <!-- Daftar Pejabat -->
         <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -995,7 +1056,7 @@
   </div>
 
   <!-- =======================================================================
-       MODAL 1: FORMULIR PENGAJUAN IZIN PESERTA
+       MODAL 1: FORMULIR PENGAJUAN IZIN PESERTA (ENTER + TEXTAREA ALAMAT)
        ======================================================================= -->
   <div id="modalPengajuan" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-5 my-8">
@@ -1007,17 +1068,18 @@
         <button onclick="tutupModalPengajuan()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs">X</button>
       </div>
 
-      <!-- Langkah 1: Verifikasi NIK / ID Peserta -->
+      <!-- Langkah 1: Verifikasi NIK / ID Peserta (Tekan Enter langsung jalan) -->
       <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
-        <label class="block text-xs font-bold text-slate-700">Cari & Verifikasi NIK (16 Digit) atau ID Peserta</label>
+        <label class="block text-xs font-bold text-slate-700">Cari &amp; Verifikasi NIK (16 Digit) atau ID Peserta</label>
         <div class="flex gap-2">
           <input
             type="text"
             id="formInputNikOrId"
-            placeholder="Contoh: 3322194305050001 atau P-0004"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();verifikasiPesertaUntukForm();}"
+            placeholder="Ketik NIK / ID lalu tekan Enter..."
             class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#12559c]"
           >
-          <button type="button" onclick="verifikasiPesertaUntukForm()" class="px-4 py-2.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-bold transition">
+          <button type="button" id="btnVerifikasiForm" onclick="verifikasiPesertaUntukForm()" class="px-4 py-2.5 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-white text-xs font-bold transition whitespace-nowrap">
             Verifikasi
           </button>
         </div>
@@ -1055,7 +1117,7 @@
 
         <div>
           <label class="block text-[11px] font-bold text-slate-600 mb-1">Alamat yang Dituju</label>
-          <input type="text" id="formAlamat" required placeholder="Tuliskan alamat lengkap tujuan keluar asrama" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#12559c]">
+          <textarea id="formAlamat" rows="2" required placeholder="Tuliskan alamat lengkap tujuan keluar asrama (otomatis terisi dari data peserta, dapat diubah jika berbeda)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#12559c]"></textarea>
         </div>
 
         <div>
@@ -1076,19 +1138,20 @@
   </div>
 
   <!-- =======================================================================
-       MODAL 2: TAMBAH PESERTA BARU (ADMIN)
+       MODAL 2: TAMBAH / EDIT PESERTA (CRUD ADMIN)
        ======================================================================= -->
-  <div id="modalTambahPeserta" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-4">
+  <div id="modalTambahPeserta" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-4 my-6">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="text-lg font-extrabold text-slate-900">Tambah Peserta Baru</h3>
+        <h3 id="judulModalPeserta" class="text-lg font-extrabold text-slate-900">Tambah Peserta Baru</h3>
         <button onclick="document.getElementById('modalTambahPeserta').classList.add('hidden')" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 font-bold text-xs">X</button>
       </div>
-      <form onsubmit="simpanPesertaBaruForm(event)" class="space-y-3 text-xs">
+      <form onsubmit="simpanPesertaForm(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="editPesertaIdLama" value="">
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block font-bold text-slate-700 mb-1">ID Peserta</label>
-            <input type="text" id="newPesertaId" required placeholder="L-0012 / P-0011" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            <label class="block font-bold text-slate-700 mb-1">ID Peserta <span id="badgeAutoIdInfo" class="text-[10px] font-normal text-[#12559c]">(Otomatis)</span></label>
+            <input type="text" id="newPesertaId" required placeholder="L-0012 / P-0011" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono font-bold">
           </div>
           <div>
             <label class="block font-bold text-slate-700 mb-1">NIK (16 Digit)</label>
@@ -1103,22 +1166,33 @@
           <label class="block font-bold text-slate-700 mb-1">Program Pelatihan</label>
           <input type="text" id="newPesertaPelatihan" required placeholder="Nama kejuruan pelatihan" class="w-full px-3 py-2 rounded-xl border border-slate-300">
         </div>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-3 gap-2.5">
           <div>
             <label class="block font-bold text-slate-700 mb-1">Nomor HP</label>
             <input type="text" id="newPesertaHp" required placeholder="08xxxxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-300">
           </div>
           <div>
-            <label class="block font-bold text-slate-700 mb-1">Jenis Kelamin</label>
-            <select id="newPesertaJk" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+            <label class="block font-bold text-slate-700 mb-1">Gender</label>
+            <select id="newPesertaJk" onchange="perbaruiAutoIdPesertaByGender()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300">
               <option value="L">Laki-laki (L)</option>
               <option value="P">Perempuan (P)</option>
             </select>
           </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Status</label>
+            <select id="newPesertaStatus" class="w-full px-2.5 py-2 rounded-xl border border-slate-300">
+              <option value="Aktif">Aktif</option>
+              <option value="Tidak Aktif">Tidak Aktif</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Alamat Domisili</label>
+          <textarea id="newPesertaAlamat" rows="2" placeholder="Alamat lengkap peserta" class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea>
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" onclick="document.getElementById('modalTambahPeserta').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-slate-200 font-bold text-slate-600">Batal</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-[#12559c] text-white font-bold">Simpan Peserta</button>
+          <button type="submit" id="btnSimpanPesertaCrud" class="px-5 py-2 rounded-xl bg-[#12559c] text-white font-bold">Simpan Peserta</button>
         </div>
       </form>
     </div>
@@ -1135,7 +1209,7 @@
       </div>
       <form onsubmit="simpanPejabatBaruForm(event)" class="space-y-3 text-xs">
         <div>
-          <label class="block font-bold text-slate-700 mb-1">Nama Pejabat & Gelar</label>
+          <label class="block font-bold text-slate-700 mb-1">Nama Pejabat &amp; Gelar</label>
           <input type="text" id="newPejabatNama" required placeholder="Contoh: Raden Pandji Hendi Kurnia., ST, M.Si" class="w-full px-3 py-2 rounded-xl border border-slate-300">
         </div>
         <div>
@@ -1158,7 +1232,6 @@
        MODAL 4: PRATINJAU & CETAK SURAT A4 (2 RANGKAP ATAS - BAWAH)
        ======================================================================= -->
   <div id="printAreaContainer" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-4 sm:p-8">
-    <!-- Toolbar Kontrol Cetak & Unduh File (Tidak ikut tercetak) -->
     <div class="no-print max-w-[210mm] mx-auto mb-4 bg-white rounded-2xl p-4 shadow-lg flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">SIAP UNDUH / CETAK</span>
@@ -1177,17 +1250,11 @@
       </div>
     </div>
 
-    <!-- LEMBAR KERTAS A4 (2 RANGKAP ATAS - BAWAH) -->
     <div id="a4SheetElement" class="a4-sheet shadow-2xl rounded-sm">
-      <!-- RANGKAP 1: ATAS (ARSIP ASRAMA / POS JAGA) -->
       <div id="slipAtas" class="slip-half"></div>
-
-      <!-- GARIS POTONG TENGAH -->
       <div class="cut-line">
         <span>&#9986; - - - - - - - - - - - - - - - - - - - - POTONG DI SINI - - - - - - - - - - - - - - - - - - - - &#9986;</span>
       </div>
-
-      <!-- RANGKAP 2: BAWAH (PEGANGAN PESERTA + SECURITY) -->
       <div id="slipBawah" class="slip-half"></div>
     </div>
   </div>
@@ -1198,18 +1265,14 @@
   <script>
     var LOGO_KEMNAKER_URL = "https://upload.wikimedia.org/wikipedia/commons/9/98/Logo_Kementerian_Ketenagakerjaan_%282016%29.png";
 
-    // Data Cadangan (Fallback) apabila dijalankan di luar Google Apps Script (Preview Mode)
     var FALLBACK_PESERTA = [
-      { id: "P-0001", nik: "3374134109860002", nama: "ANIDA AMALIA RAHMAN", pelatihan: "Pengoperasian Tools Generative AI untuk Konten Digital dan Bisnis 2", hp: "088233274758", jenisKelamin: "P", status: "Aktif" },
-      { id: "P-0002", nik: "3374045207080001", nama: "EDEL AQILAH ANGGRAINI", pelatihan: "Pengoperasian Tools Generative AI untuk Konten Digital dan Bisnis 2", hp: "0895341562316", jenisKelamin: "P", status: "Aktif" },
-      { id: "L-0001", nik: "3374162105040001", nama: "MUHAMAD TAUFIQ ISLACHUDDIN", pelatihan: "Pengoperasian Tools Generative AI untuk Konten Digital dan Bisnis 2", hp: "08157162468", jenisKelamin: "L", status: "Aktif" },
-      { id: "P-0003", nik: "3374154404860006", nama: "DWI WIDHI ASTUTI", pelatihan: "Hydroponic Automation System 2", hp: "089695014040", jenisKelamin: "P", status: "Aktif" },
-      { id: "P-0004", nik: "3322194305050001", nama: "HERDICHIA AULYA PUTRI NABILLA", pelatihan: "Hydroponic Automation System 2", hp: "085229254540", jenisKelamin: "P", status: "Aktif" }
+      { id: "P-0001", nik: "3374134109860002", nama: "ANIDA AMALIA RAHMAN", pelatihan: "Pengoperasian Tools Generative AI untuk Konten Digital dan Bisnis 2", hp: "88233274758", jenisKelamin: "P", alamat: "JL TAWANG REJOSARI NO.8 SEMARANG BARAT", status: "Aktif" },
+      { id: "P-0003", nik: "3374154404860006", nama: "DWI WIDHI ASTUTI", pelatihan: "Hydroponic Automation System 2", hp: "89695014040", jenisKelamin: "P", alamat: "Taman Beringin Elok Blok P5, Bringin, Kec. Ngaliyan", status: "Aktif" },
+      { id: "P-0004", nik: "3322194305050001", nama: "HERDICHIA AULYA PUTRI NABILLA", pelatihan: "Hydroponic Automation System 2", hp: "85229254540", jenisKelamin: "P", alamat: "Perum Ungaran Baru RT 04 RW13, Kelurahan Leyangan, Kecamatan Ungaran Timur, Kabupaten Semarang", status: "Aktif" }
     ];
 
     var FALLBACK_IZIN = [
       { idIzin: "IZN-291F0E25-E36", timestamp: "21 November 2026 23:50", nik: "3322194305050001", nama: "HERDICHIA AULYA PUTRI NABILLA", pelatihan: "Hydroponic Automation System 2", tglKeluar: "2026-11-23", tglMasuk: "2026-11-23", alamat: "Perum Ungaran Baru RT 04 RW13, Kelurahan Leyangan, Kecamatan Ungaran Timur, Kabupaten Semarang", hp: "085229254540", kepentingan: "Ada kepentingan keluarga, orang tua sakit di Rumah Sakit", status: "Disetujui", linkSurat: "" },
-      { idIzin: "IZN-5E0E4215-7D7", timestamp: "22 November 2026 01:09", nik: "3324000000000001", nama: "FITRI AVIANA", pelatihan: "Digital Office Administration Berbasis Google Workspace 6", tglKeluar: "2026-11-24", tglMasuk: "2026-11-25", alamat: "Kendal", hp: "089667628287", kepentingan: "Periksa rutin", status: "Disetujui", linkSurat: "" },
       { idIzin: "IZN-ACF5A25F-B70", timestamp: "27 November 2026 00:09", nik: "3374154404860006", nama: "DWI WIDHI ASTUTI", pelatihan: "Hydroponic Automation System 2", tglKeluar: "2026-11-30", tglMasuk: "2026-12-02", alamat: "Magelang", hp: "089695014040", kepentingan: "Kepentingan Keluarga. Ibu sedang sakit", status: "Disetujui", linkSurat: "" }
     ];
 
@@ -1218,20 +1281,117 @@
       { id: "1bb7237c-cef4-4b38-8a9a-d8100b47594f", nama: "Tri Hardono", jabatan: "Staf Intala", nip: "197410051994031003" }
     ];
 
-    // State Aplikasi
     var statePeserta = [];
     var statePerizinan = [];
     var statePejabat = [];
     var statePejabatAktifId = "db8abf6c-9705-4a22-808d-63cacc31037a";
+    var stateWaAdmin = "6281329847374";
+    var stateAdminUser = "admin";
+    var stateAdminPass = "bbpvp2026";
+    var stateJamMalamTeks = "Peserta wajib berada di asrama pada hari Minggu malam maksimal pukul 21.00 WIB.";
+    var stateSpreadsheetId = "1N_r4xtGxULzZnbis6f6KyqAuY6aNHvaWgmCSlIyrfsk";
+    var stateSpreadsheetUrl = "https://docs.google.com/spreadsheets/d/" + stateSpreadsheetId + "/edit";
+    var MAX_KUOTA_IZIN = 2;
     var aktivitasSesiAdmin = [];
     var currentPrintIdIzin = null;
     var sidebarDesktopCollapsed = false;
+
+    function updateLinkBukaDatabase(ssId) {
+      var cleanId = String(ssId || "").trim() || stateSpreadsheetId;
+      var url = "https://docs.google.com/spreadsheets/d/" + cleanId + "/edit";
+      var btnTop = document.getElementById("btnBukaDatabaseSpreadsheet");
+      if (btnTop) btnTop.href = url;
+    }
+
+    function terapkanKonfigurasiDariServer(res) {
+      if (!res) return;
+      if (res.pejabat && res.pejabat.length) statePejabat = res.pejabat;
+      if (res.aktifId) statePejabatAktifId = res.aktifId;
+      if (res.waAdmin) stateWaAdmin = res.waAdmin;
+      if (res.spreadsheetId) stateSpreadsheetId = res.spreadsheetId;
+      if (res.spreadsheetUrl) {
+        stateSpreadsheetUrl = res.spreadsheetUrl;
+        updateLinkBukaDatabase(stateSpreadsheetId);
+      }
+      if (res.config) {
+        if (res.config.ADMIN_USER) stateAdminUser = res.config.ADMIN_USER;
+        if (res.config.ADMIN_PASS) stateAdminPass = res.config.ADMIN_PASS;
+        if (res.config.DEFAULT_WA_ADMIN) stateWaAdmin = res.config.DEFAULT_WA_ADMIN;
+        if (res.config.PEJABAT_AKTIF_ID) statePejabatAktifId = res.config.PEJABAT_AKTIF_ID;
+        if (res.config.SPREADSHEET_ID) {
+          stateSpreadsheetId = res.config.SPREADSHEET_ID;
+          updateLinkBukaDatabase(stateSpreadsheetId);
+        }
+        if (res.config.MAX_IZIN_PER_PESERTA) {
+          MAX_KUOTA_IZIN = parseInt(res.config.MAX_IZIN_PER_PESERTA, 10) || 2;
+        }
+        if (res.config.JAM_MALAM_TEKS) stateJamMalamTeks = res.config.JAM_MALAM_TEKS;
+      }
+    }
+
+    function inisialisasiTombolClearInput() {
+      var fields = document.querySelectorAll("input[type='text'], input[type='password'], input[type='number'], textarea");
+      fields.forEach(function(el) {
+        if (el.readOnly || el.dataset.hasClearBtn === "1") return;
+        el.dataset.hasClearBtn = "1";
+
+        var wrap = document.createElement("div");
+        wrap.className = "relative w-full";
+        if (el.parentNode && el.parentNode.classList.contains("flex")) {
+          wrap.className = "relative flex-1";
+        }
+        el.parentNode.insertBefore(wrap, el);
+        wrap.appendChild(el);
+
+        el.style.paddingRight = "2rem";
+
+        var clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.innerHTML = "&times;";
+        clearBtn.title = "Bersihkan isian";
+        clearBtn.className = "hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-600 text-xs font-bold flex items-center justify-center leading-none transition z-10";
+        if (el.tagName === "TEXTAREA") {
+          clearBtn.className = "hidden absolute right-2.5 top-2.5 w-5 h-5 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-600 text-xs font-bold flex items-center justify-center leading-none transition z-10";
+        }
+
+        var toggleVis = function() {
+          if (el.value && el.value.length > 0 && !el.disabled && !el.readOnly) {
+            clearBtn.classList.remove("hidden");
+          } else {
+            clearBtn.classList.add("hidden");
+          }
+        };
+
+        clearBtn.addEventListener("click", function(ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          el.value = "";
+          toggleVis();
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.focus();
+        });
+
+        el.addEventListener("input", toggleVis);
+        el.addEventListener("focus", toggleVis);
+        wrap.appendChild(clearBtn);
+        el._syncClearBtn = toggleVis;
+        toggleVis();
+      });
+    }
+
+    function sinkronSemuaTombolClear() {
+      var fields = document.querySelectorAll("input, textarea");
+      fields.forEach(function(el) {
+        if (typeof el._syncClearBtn === "function") el._syncClearBtn();
+      });
+    }
 
     function isGasEnvironment() {
       return (typeof google !== "undefined" && google.script && google.script.run);
     }
 
     window.onload = function() {
+      inisialisasiTombolClearInput();
       muatDataAwal();
     };
 
@@ -1251,8 +1411,7 @@
 
         google.script.run.withSuccessHandler(function(res) {
           if (res && res.pejabat && res.pejabat.length) {
-            statePejabat = res.pejabat;
-            statePejabatAktifId = res.aktifId || res.pejabat[0].id;
+            terapkanKonfigurasiDariServer(res);
           } else {
             statePejabat = FALLBACK_PEJABAT;
           }
@@ -1266,17 +1425,55 @@
       }
     }
 
+    function normalisasiNomorWa(hp) {
+      var clean = String(hp || "").replace(/[^0-9]/g, "");
+      if (!clean) return "";
+      if (clean.charAt(0) === "0") return "62" + clean.substring(1);
+      if (clean.indexOf("62") !== 0) return "62" + clean;
+      return clean;
+    }
+
+    function hitungPemakaianKuota(namaPeserta) {
+      var target = String(namaPeserta || "").trim().toUpperCase();
+      return statePerizinan.filter(function(item) {
+        return String(item.nama || "").trim().toUpperCase() === target &&
+          (item.status === "Disetujui" || item.status === "Menunggu Persetujuan" || item.status === "Non Aktif");
+      }).length;
+    }
+
+    function cekApakahMelewatiHariIni(tglMasukIso) {
+      if (!tglMasukIso) return false;
+      var parts = String(tglMasukIso).split("-");
+      if (parts.length !== 3) return false;
+      var todayStr = new Date().toISOString().split("T")[0];
+      return String(tglMasukIso) < todayStr;
+    }
+
     function showToast(msg, icon) {
-      var box = document.getElementById("toastBox");
-      document.getElementById("toastMsg").textContent = msg;
-      document.getElementById("toastIcon").textContent = icon || "i";
-      box.classList.remove("hidden");
-      box.classList.add("flex");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(function() {
-        box.classList.add("hidden");
-        box.classList.remove("flex");
-      }, 3400);
+      var ic = "info";
+      var titleText = "Informasi";
+      if (icon === "OK") {
+        ic = "success";
+        titleText = "Berhasil";
+      } else if (icon === "X") {
+        ic = "error";
+        titleText = "Perhatian";
+      } else if (icon === "!") {
+        ic = "warning";
+        titleText = "Peringatan";
+      }
+
+      if (typeof Swal !== "undefined") {
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          icon: ic,
+          title: msg,
+          showConfirmButton: false,
+          timer: 3200,
+          timerProgressBar: true
+        });
+      }
     }
 
     function formatTanggalIndo(isoStr) {
@@ -1289,7 +1486,7 @@
     }
 
     // =========================================================================
-    // NAVIGASI HALAMAN PUBLIK (BERANDA, RIWAYAT SAYA, LOGIN ADMIN)
+    // NAVIGASI HALAMAN PUBLIK
     // =========================================================================
     function tampilkanHalamanPublik(halaman) {
       document.getElementById("adminDashboardWrapper").classList.add("hidden");
@@ -1317,16 +1514,39 @@
     }
 
     // =========================================================================
-    // MODAL PENGAJUAN IZIN PESERTA
+    // MODAL PENGAJUAN IZIN PESERTA (ENTER + FEEDBACK "Memverifikasi ....")
     // =========================================================================
-    function bukaModalPengajuan() {
-      document.getElementById("formPengajuanIzin").reset();
-      document.getElementById("formInputNikOrId").value = "";
-      document.getElementById("infoPesertaTerverifikasi").classList.add("hidden");
+    function bersihkanIsianFormPengajuan(keepNikInput) {
+      var nikVal = document.getElementById("formInputNikOrId").value;
+      document.getElementById("formNama").value = "";
+      document.getElementById("formHp").value = "";
+      document.getElementById("formPelatihan").value = "";
+      document.getElementById("formAlamat").value = "";
+      document.getElementById("formKepentingan").value = "";
       var today = new Date().toISOString().split("T")[0];
       document.getElementById("formTglKeluar").value = today;
       document.getElementById("formTglMasuk").value = today;
+      if (!keepNikInput) {
+        document.getElementById("formInputNikOrId").value = "";
+      } else {
+        document.getElementById("formInputNikOrId").value = nikVal;
+      }
+      var btnSubmit = document.getElementById("btnSubmitPengajuan");
+      if (btnSubmit) {
+        btnSubmit.disabled = true;
+        btnSubmit.classList.add("opacity-50", "cursor-not-allowed");
+      }
+      sinkronSemuaTombolClear();
+    }
+
+    function bukaModalPengajuan() {
+      document.getElementById("formPengajuanIzin").reset();
+      bersihkanIsianFormPengajuan(false);
+      document.getElementById("infoPesertaTerverifikasi").classList.add("hidden");
       document.getElementById("modalPengajuan").classList.remove("hidden");
+      setTimeout(function() {
+        document.getElementById("formInputNikOrId").focus();
+      }, 100);
     }
 
     function tutupModalPengajuan() {
@@ -1336,44 +1556,72 @@
     function verifikasiPesertaUntukForm() {
       var key = document.getElementById("formInputNikOrId").value.trim().toUpperCase();
       if (!key) {
+        bersihkanIsianFormPengajuan(false);
         showToast("Masukkan NIK atau ID Peserta terlebih dahulu.", "!");
         return;
       }
 
-      var list = statePeserta.length ? statePeserta : FALLBACK_PESERTA;
-      var found = list.find(function(p) {
-        return String(p.nik).trim() === key || String(p.id).trim().toUpperCase() === key;
-      });
+      var btnVerif = document.getElementById("btnVerifikasiForm");
+      btnVerif.disabled = true;
+      btnVerif.textContent = "Memverifikasi ....";
 
-      var infoEl = document.getElementById("infoPesertaTerverifikasi");
-      if (!found) {
-        infoEl.textContent = "Data peserta tidak ditemukan. Periksa kembali NIK / ID Anda.";
-        infoEl.className = "pt-1 text-xs text-rose-600 font-semibold";
+      setTimeout(function() {
+        btnVerif.disabled = false;
+        btnVerif.textContent = "Verifikasi";
+
+        var list = statePeserta.length ? statePeserta : FALLBACK_PESERTA;
+        var found = list.find(function(p) {
+          return String(p.nik).trim() === key || String(p.id).trim().toUpperCase() === key;
+        });
+
+        var infoEl = document.getElementById("infoPesertaTerverifikasi");
+        if (!found) {
+          bersihkanIsianFormPengajuan(true);
+          infoEl.textContent = "Data peserta tidak ditemukan. Semua isian telah dibersihkan, periksa kembali NIK / ID Anda.";
+          infoEl.className = "pt-1 text-xs text-rose-600 font-semibold";
+          infoEl.classList.remove("hidden");
+          return;
+        }
+
+        if (String(found.status).toLowerCase() !== "aktif") {
+          bersihkanIsianFormPengajuan(true);
+          infoEl.textContent = "Status peserta tidak aktif (" + found.status + ").";
+          infoEl.className = "pt-1 text-xs text-rose-600 font-semibold";
+          infoEl.classList.remove("hidden");
+          return;
+        }
+
+        var hpClean = String(found.hp || "");
+        if (hpClean && hpClean.charAt(0) !== "0" && hpClean.indexOf("62") !== 0) {
+          hpClean = "0" + hpClean;
+        }
+
+        var terpakai = hitungPemakaianKuota(found.nama);
+        var btnSubmit = document.getElementById("btnSubmitPengajuan");
+
+        document.getElementById("formNama").value = found.nama;
+        document.getElementById("formPelatihan").value = found.pelatihan;
+        document.getElementById("formHp").value = hpClean;
+        document.getElementById("formAlamat").value = (found.alamat && found.alamat !== "-") ? found.alamat : "";
+        document.getElementById("formKepentingan").value = "";
+        sinkronSemuaTombolClear();
+
+        if (terpakai >= MAX_KUOTA_IZIN) {
+          infoEl.textContent = "Batas Tercapai: " + found.nama + " sudah izin " + terpakai + "/" + MAX_KUOTA_IZIN + " kali (Tidak dapat mengajukan izin lagi).";
+          infoEl.className = "pt-1 text-xs text-rose-600 font-bold";
+          infoEl.classList.remove("hidden");
+          btnSubmit.disabled = true;
+          btnSubmit.classList.add("opacity-50", "cursor-not-allowed");
+          showToast("Kuota izin peserta sudah habis (maksimal " + MAX_KUOTA_IZIN + "x).", "!");
+          return;
+        }
+
+        btnSubmit.disabled = false;
+        btnSubmit.classList.remove("opacity-50", "cursor-not-allowed");
+        infoEl.textContent = "Terverifikasi: " + found.nama + " (" + found.id + ") | Kuota terpakai: " + terpakai + " dari " + MAX_KUOTA_IZIN + "x";
+        infoEl.className = "pt-1 text-xs text-emerald-700 font-semibold";
         infoEl.classList.remove("hidden");
-        document.getElementById("formNama").value = "";
-        document.getElementById("formPelatihan").value = "";
-        return;
-      }
-
-      if (String(found.status).toLowerCase() !== "aktif") {
-        infoEl.textContent = "Status peserta tidak aktif (" + found.status + ").";
-        infoEl.className = "pt-1 text-xs text-rose-600 font-semibold";
-        infoEl.classList.remove("hidden");
-        return;
-      }
-
-      var hpClean = String(found.hp || "");
-      if (hpClean && hpClean.charAt(0) !== "0" && hpClean.indexOf("62") !== 0) {
-        hpClean = "0" + hpClean;
-      }
-
-      document.getElementById("formNama").value = found.nama;
-      document.getElementById("formPelatihan").value = found.pelatihan;
-      document.getElementById("formHp").value = hpClean;
-
-      infoEl.textContent = "Terverifikasi: " + found.nama + " (" + found.id + ")";
-      infoEl.className = "pt-1 text-xs text-emerald-700 font-semibold";
-      infoEl.classList.remove("hidden");
+      }, 280);
     }
 
     function kirimPengajuanIzin(e) {
@@ -1381,6 +1629,17 @@
       var nama = document.getElementById("formNama").value.trim();
       if (!nama) {
         showToast("Silakan verifikasi NIK atau ID Peserta terlebih dahulu.", "!");
+        return;
+      }
+
+      var terpakai = hitungPemakaianKuota(nama);
+      if (terpakai >= MAX_KUOTA_IZIN) {
+        Swal.fire({
+          icon: "error",
+          title: "Batas Izin Tercapai",
+          text: nama + " sudah menggunakan seluruh kuota izin (" + terpakai + "/" + MAX_KUOTA_IZIN + " kali).",
+          confirmButtonColor: "#0f172a"
+        });
         return;
       }
 
@@ -1420,10 +1679,25 @@
           linkSurat: ""
         });
 
+        var pesanWaAdmin = "Halo Admin Asrama BBPVP Semarang,%0A" +
+          "Saya mengajukan *Permohonan Izin Meninggalkan Asrama*:%0A%0A" +
+          "• *ID Izin:* " + idBaru + "%0A" +
+          "• *Nama:* " + payload.nama + "%0A" +
+          "• *Pelatihan:* " + payload.pelatihan + "%0A" +
+          "• *Tgl Keluar:* " + formatTanggalIndo(payload.tglKeluarRaw) + "%0A" +
+          "• *Tgl Masuk:* " + formatTanggalIndo(payload.tglMasukRaw) + "%0A" +
+          "• *Tujuan:* " + payload.alamat + "%0A" +
+          "• *Keperluan:* " + payload.kepentingan + "%0A%0A" +
+          "Mohon berkenan untuk ditinjau. Terima kasih.";
+        var waUrl = "https://wa.me/" + normalisasiNomorWa(stateWaAdmin) + "?text=" + pesanWaAdmin;
+
         Swal.fire({
           icon: "success",
           title: "Permohonan Terkirim!",
-          html: "Kode Pengajuan Anda: <strong>" + idBaru + "</strong><br><span style='font-size:13px;color:#475569;'>Pantau status persetujuan pada menu Riwayat Saya menggunakan NIK Anda.</span>",
+          html: "Kode Pengajuan Anda: <strong>" + idBaru + "</strong><br>" +
+            "<span style='font-size:12px;color:#475569;'>Sisa kuota izin Anda: " + Math.max(0, MAX_KUOTA_IZIN - (terpakai + 1)) + "x lagi.</span><br><br>" +
+            "<a href='" + waUrl + "' target='_blank' style='display:inline-block;padding:10px 16px;background:#16a34a;color:#fff;border-radius:12px;font-size:12px;font-weight:700;text-decoration:none;'>Kirim Notifikasi WA ke Admin</a>",
+          confirmButtonText: "Tutup",
           confirmButtonColor: "#0f172a"
         });
       };
@@ -1434,7 +1708,12 @@
         }).withFailureHandler(function(err) {
           btn.disabled = false;
           btn.textContent = "Kirim Permohonan";
-          showToast("Gagal menyimpan ke server: " + err.message, "X");
+          Swal.fire({
+            icon: "error",
+            title: "Pengajuan Ditolak",
+            text: err.message,
+            confirmButtonColor: "#0f172a"
+          });
         }).simpanLogIzin(payload);
       } else {
         var fakeId = "IZN-" + Math.random().toString(36).substring(2, 10).toUpperCase() + "-NEW";
@@ -1443,7 +1722,7 @@
     }
 
     // =========================================================================
-    // RIWAYAT SAYA (VERIFIKASI 16 DIGIT NIK)
+    // RIWAYAT SAYA (ENTER + FEEDBACK "Memverifikasi ....")
     // =========================================================================
     function periksaRiwayatByNik() {
       var nik = document.getElementById("inputNikRiwayat").value.trim();
@@ -1452,37 +1731,46 @@
         return;
       }
 
-      var peserta = statePeserta.find(function(p) { return String(p.nik).trim() === nik; });
-      var badge = document.getElementById("badgeStatusVerifikasi");
-      var subjudul = document.getElementById("subjudulRiwayat");
-      var konten = document.getElementById("kontenDaftarRiwayat");
+      var btnPeriksa = document.getElementById("btnPeriksaRiwayat");
+      btnPeriksa.disabled = true;
+      btnPeriksa.textContent = "Memverifikasi ....";
 
-      if (!peserta) {
-        badge.textContent = "NIK Tidak Ditemukan";
-        badge.className = "px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold";
-        showToast("NIK tidak terdaftar dalam database peserta.", "X");
-        return;
-      }
+      setTimeout(function() {
+        btnPeriksa.disabled = false;
+        btnPeriksa.textContent = "Periksa Riwayat";
 
-      badge.textContent = "Terverifikasi: " + peserta.id;
-      badge.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold";
-      subjudul.textContent = peserta.nama + " - " + peserta.pelatihan;
+        var peserta = statePeserta.find(function(p) { return String(p.nik).trim() === nik; });
+        var badge = document.getElementById("badgeStatusVerifikasi");
+        var subjudul = document.getElementById("subjudulRiwayat");
+        var konten = document.getElementById("kontenDaftarRiwayat");
 
-      var riwayatUser = statePerizinan.filter(function(item) {
-        return String(item.nik).trim() === nik || item.nama.toUpperCase() === peserta.nama.toUpperCase();
-      });
+        if (!peserta) {
+          badge.textContent = "NIK Tidak Ditemukan";
+          badge.className = "px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold";
+          showToast("NIK tidak terdaftar dalam database peserta.", "X");
+          return;
+        }
+        var terpakaiNik = hitungPemakaianKuota(peserta.nama);
+        badge.textContent = "Terverifikasi (" + terpakaiNik + "/" + MAX_KUOTA_IZIN + " Izin)";
+        badge.className = "px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold";
+        subjudul.textContent = peserta.nama + " - " + peserta.pelatihan;
 
-      if (!riwayatUser.length) {
-        konten.className = "flex-1 flex flex-col items-center justify-center text-center py-12 space-y-2";
-        konten.innerHTML = '<div class="text-sm font-bold text-slate-800">Belum ada pengajuan izin</div>' +
-          '<p class="text-xs text-slate-500">Anda belum pernah mengajukan permohonan izin meninggalkan asrama.</p>';
-        return;
-      }
+        var riwayatUser = statePerizinan.filter(function(item) {
+          return String(item.nik).trim() === nik || item.nama.toUpperCase() === peserta.nama.toUpperCase();
+        });
 
-      konten.className = "flex-1 pt-4 space-y-3 text-left";
-      konten.innerHTML = riwayatUser.map(function(item) {
-        return renderKartuRiwayat(item);
-      }).join("");
+        if (!riwayatUser.length) {
+          konten.className = "flex-1 flex flex-col items-center justify-center text-center py-12 space-y-2";
+          konten.innerHTML = '<div class="text-sm font-bold text-slate-800">Belum ada pengajuan izin</div>' +
+            '<p class="text-xs text-slate-500">Anda belum pernah mengajukan permohonan izin meninggalkan asrama.</p>';
+          return;
+        }
+
+        konten.className = "flex-1 pt-4 space-y-3 text-left";
+        konten.innerHTML = riwayatUser.map(function(item) {
+          return renderKartuRiwayat(item);
+        }).join("");
+      }, 280);
     }
 
     function tampilkanContohRiwayatDemo() {
@@ -1504,6 +1792,7 @@
       var badgeCls = "bg-amber-100 text-amber-800";
       if (item.status === "Disetujui") badgeCls = "bg-emerald-100 text-emerald-800";
       else if (item.status === "Ditolak") badgeCls = "bg-rose-100 text-rose-800";
+      else if (item.status === "Non Aktif") badgeCls = "bg-slate-200 text-slate-700";
 
       var tombolUnduhPeserta = "";
       if (item.status === "Disetujui") {
@@ -1526,14 +1815,24 @@
     }
 
     // =========================================================================
-    // LOGIN & NAVIGASI DASHBOARD ADMIN (SIDEBAR KIRI + HAMBURGER)
+    // LOGIN & NAVIGASI DASHBOARD ADMIN (ENTER SUPPORT)
     // =========================================================================
     function prosesLoginAdmin(e) {
-      e.preventDefault();
+      if (e) e.preventDefault();
       var u = document.getElementById("adminUsername").value.trim();
       var p = document.getElementById("adminPassword").value.trim();
+      if (!u || !p) {
+        showToast("Isi ID Pengguna dan Kata Sandi terlebih dahulu.", "!");
+        return;
+      }
+
+      var btnLogin = document.getElementById("btnLoginAdmin");
+      btnLogin.disabled = true;
+      btnLogin.textContent = "Memverifikasi ....";
 
       var masukBerhasil = function() {
+        btnLogin.disabled = false;
+        btnLogin.textContent = "Masuk Sistem";
         document.getElementById("publicWrapper").classList.add("hidden");
         document.getElementById("adminDashboardWrapper").classList.remove("hidden");
         gantiTabAdmin("dashboard");
@@ -1541,14 +1840,22 @@
         showToast("Selamat datang di Portal Administrasi Asrama.", "OK");
       };
 
+      var masukGagal = function(msg) {
+        btnLogin.disabled = false;
+        btnLogin.textContent = "Masuk Sistem";
+        showToast(msg, "X");
+      };
+
       if (isGasEnvironment()) {
         google.script.run.withSuccessHandler(function(valid) {
           if (valid) masukBerhasil();
-          else showToast("ID Pengguna atau Kata Sandi salah.", "X");
+          else masukGagal("ID Pengguna atau Kata Sandi salah.");
+        }).withFailureHandler(function() {
+          masukGagal("Gagal menghubungi server otorisasi.");
         }).verifikasiLoginAdmin(u, p);
       } else {
-        if (u === "admin" && p === "bbpvp2026") masukBerhasil();
-        else showToast("Gunakan ID: admin & Sandi: bbpvp2026", "X");
+        if (u === stateAdminUser && p === stateAdminPass) masukBerhasil();
+        else masukGagal("ID Pengguna atau Kata Sandi salah.");
       }
     }
 
@@ -1591,7 +1898,7 @@
         pengajuan: "Pengajuan Izin",
         peserta: "Data Peserta",
         surat: "Surat Izin",
-        pejabat: "Pengaturan Penandatangan Surat"
+        pejabat: "Pengaturan Sistem & Surat"
       };
 
       tabs.forEach(function(t) {
@@ -1619,7 +1926,13 @@
       }
     }
 
-    function muatSemuaDataAdmin() {
+    function muatSemuaDataAdmin(tampilkanAlert) {
+      var btnSync = document.getElementById("btnSinkronDataAdmin");
+      if (btnSync && tampilkanAlert) {
+        btnSync.disabled = true;
+        btnSync.textContent = "Menyinkronkan...";
+      }
+
       var refreshViews = function() {
         renderRingkasanDashboard();
         renderTabelPengajuanAdmin();
@@ -1629,25 +1942,59 @@
       };
 
       if (isGasEnvironment()) {
+        var selesaiCount = 0;
+        var checkSelesaiSemua = function() {
+          selesaiCount++;
+          if (selesaiCount >= 4) {
+            refreshViews();
+            if (btnSync && tampilkanAlert) {
+              btnSync.disabled = false;
+              btnSync.textContent = "Sinkron Data";
+              Swal.fire({
+                icon: "success",
+                title: "Sinkronisasi Berhasil!",
+                text: "Seluruh data peserta, perizinan, aktivitas keputusan, dan pengaturan terbaru telah dimuat dari Google Sheets.",
+                confirmButtonColor: "#0f172a",
+                timer: 2600
+              });
+            }
+          }
+        };
+
         google.script.run.withSuccessHandler(function(res) {
           statePerizinan = res || [];
-          refreshViews();
-        }).getLogPerizinan();
+          checkSelesaiSemua();
+        }).withFailureHandler(checkSelesaiSemua).getLogPerizinan();
 
         google.script.run.withSuccessHandler(function(res) {
           statePeserta = res || [];
-          refreshViews();
-        }).getDataPeserta();
+          checkSelesaiSemua();
+        }).withFailureHandler(checkSelesaiSemua).getDataPeserta();
 
         google.script.run.withSuccessHandler(function(res) {
           if (res && res.pejabat) {
-            statePejabat = res.pejabat;
-            statePejabatAktifId = res.aktifId;
+            terapkanKonfigurasiDariServer(res);
           }
-          refreshViews();
-        }).getDataPejabat();
+          checkSelesaiSemua();
+        }).withFailureHandler(checkSelesaiSemua).getDataPejabat();
+
+        google.script.run.withSuccessHandler(function(res) {
+          aktivitasSesiAdmin = res || [];
+          checkSelesaiSemua();
+        }).withFailureHandler(checkSelesaiSemua).getLogAktivitas();
       } else {
         refreshViews();
+        if (btnSync && tampilkanAlert) {
+          btnSync.disabled = false;
+          btnSync.textContent = "Sinkron Data";
+          Swal.fire({
+            icon: "success",
+            title: "Sinkronisasi Berhasil!",
+            text: "Seluruh data dashboard telah diperbarui.",
+            confirmButtonColor: "#0f172a",
+            timer: 2200
+          });
+        }
       }
     }
 
@@ -1686,12 +2033,20 @@
 
       var listAkt = document.getElementById("listAktivitasKeputusan");
       if (!aktivitasSesiAdmin.length) {
-        listAkt.innerHTML = '<div class="py-4 text-slate-400">Belum ada keputusan selama halaman ini dibuka.</div>';
+        listAkt.innerHTML = '<div class="py-4 text-slate-400">Belum ada aktivitas keputusan yang tercatat di sheet Log Aktivitas.</div>';
       } else {
         listAkt.innerHTML = aktivitasSesiAdmin.map(function(a) {
-          return '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">' +
-            '<span class="font-semibold text-slate-800">' + a.nama + ' (' + a.idIzin + ')</span>' +
-            '<span class="font-bold ' + (a.status === "Disetujui" ? "text-emerald-700" : "text-rose-700") + '">' + a.status + '</span>' +
+          var badgeColor = "text-amber-700 bg-amber-50";
+          if (a.status === "Disetujui") badgeColor = "text-emerald-700 bg-emerald-50";
+          else if (a.status === "Ditolak") badgeColor = "text-rose-700 bg-rose-50";
+          else if (a.status === "Non Aktif") badgeColor = "text-slate-700 bg-slate-200";
+
+          return '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-2">' +
+            '<div class="min-w-0">' +
+              '<div class="font-bold text-slate-800 truncate">' + a.nama + ' <span class="font-normal text-slate-400">(' + a.idIzin + ')</span></div>' +
+              '<div class="text-[10px] text-slate-400 mt-0.5">' + (a.timestamp || "Baru saja") + ' &bull; ' + (a.petugas || "Administrator") + '</div>' +
+            '</div>' +
+            '<span class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 ' + badgeColor + '">' + a.status + '</span>' +
           '</div>';
         }).join("");
       }
@@ -1723,6 +2078,7 @@
         var badgeCls = "bg-amber-100 text-amber-800";
         if (item.status === "Disetujui") badgeCls = "bg-emerald-100 text-emerald-800";
         else if (item.status === "Ditolak") badgeCls = "bg-rose-100 text-rose-800";
+        else if (item.status === "Non Aktif") badgeCls = "bg-slate-200 text-slate-700";
 
         return '<tr class="hover:bg-slate-50/80">' +
           '<td class="py-3.5 px-3">' +
@@ -1735,8 +2091,9 @@
           '<td class="py-3.5 px-3 text-slate-600 max-w-[220px]">' + item.kepentingan + '</td>' +
           '<td class="py-3.5 px-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ' + badgeCls + '">' + item.status + '</span></td>' +
           '<td class="py-3.5 px-3 text-right space-x-1 whitespace-nowrap">' +
-            '<button onclick="ubahStatusIzinAdmin(\'' + item.idIzin + '\', \'Disetujui\')" title="Setujui" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold">&#10003;</button>' +
-            '<button onclick="ubahStatusIzinAdmin(\'' + item.idIzin + '\', \'Ditolak\')" title="Tolak" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">&#10005;</button>' +
+            '<button onclick="ubahStatusIzinAdmin(\'' + item.idIzin + '\', \'Disetujui\')" title="Setujui & Notifikasi WA" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold">&#10003;</button>' +
+            '<button onclick="ubahStatusIzinAdmin(\'' + item.idIzin + '\', \'Ditolak\')" title="Tolak & Notifikasi WA" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">&#10005;</button>' +
+            '<button onclick="kirimNotifikasiWaPeserta(\'' + item.idIzin + '\')" title="Kirim Pesan WhatsApp ke Peserta" class="px-2.5 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white font-bold">WA</button>' +
             '<button onclick="bukaPratinjauCetak(\'' + item.idIzin + '\')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold">Pratinjau</button>' +
             '<button onclick="unduhFileSuratLangsung(\'' + item.idIzin + '\', \'pdf\')" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold">PDF</button>' +
           '</td>' +
@@ -1744,12 +2101,44 @@
       }).join("");
     }
 
-    function ubahStatusIzinAdmin(idIzin, statusBaru) {
+    function kirimNotifikasiWaPeserta(idIzin) {
+      var target = statePerizinan.find(function(x) { return x.idIzin === idIzin; });
+      if (!target) return;
+      var waTujuan = normalisasiNomorWa(target.hp);
+      if (!waTujuan) {
+        showToast("Nomor HP peserta tidak valid.", "X");
+        return;
+      }
+
+      var statusInfo = target.status === "Disetujui"
+        ? "*DISETUJUI*. Silakan buka portal layanan asrama pada menu *Riwayat Saya* menggunakan NIK Anda untuk mengunduh Surat Izin PDF (2 Rangkap) dan menunjukkannya kepada petugas Security."
+        : (target.status === "Ditolak"
+          ? "*DITOLAK*. Silakan hubungi petugas pembina asrama untuk informasi lebih lanjut."
+          : "sedang dalam proses peninjauan petugas asrama.");
+
+      var pesan = "Halo *" + target.nama + "*,%0A" +
+        "Permohonan izin meninggalkan asrama BBPVP Semarang Anda:%0A" +
+        "• *ID Izin:* " + target.idIzin + "%0A" +
+        "• *Tanggal:* " + formatTanggalIndo(target.tglKeluar) + " s.d. " + formatTanggalIndo(target.tglMasuk) + "%0A" +
+        "• *Status:* " + statusInfo + "%0A%0A" +
+        "_Catatan: " + stateJamMalamTeks + "_";
+
+      window.open("https://wa.me/" + waTujuan + "?text=" + pesan, "_blank");
+    }
+
+    function ubahStatusIzinAdmin(idIzin, statusBaru, skipWaPrompt) {
       var target = statePerizinan.find(function(x) { return x.idIzin === idIzin; });
       if (!target) return;
 
       target.status = statusBaru;
-      aktivitasSesiAdmin.unshift({ idIzin: idIzin, nama: target.nama, status: statusBaru });
+      var tsNow = formatTanggalIndo(new Date().toISOString().split("T")[0]);
+      aktivitasSesiAdmin.unshift({
+        timestamp: tsNow,
+        idIzin: idIzin,
+        nama: target.nama,
+        status: statusBaru,
+        petugas: "Administrator"
+      });
 
       renderRingkasanDashboard();
       renderTabelPengajuanAdmin();
@@ -1759,136 +2148,411 @@
       if (isGasEnvironment()) {
         google.script.run.updateStatusIzin(idIzin, statusBaru, null);
       }
-    }
 
-    function eksporCsvPerizinan() {
-      var rows = [["ID Izin", "Timestamp", "Nama", "Pelatihan", "Tanggal Keluar", "Tanggal Masuk", "Alamat Tujuan", "Nomor HP", "Kepentingan", "Status"]];
-      statePerizinan.forEach(function(r) {
-        rows.push([r.idIzin, r.timestamp, r.nama, r.pelatihan, r.tglKeluar, r.tglMasuk, r.alamat, r.hp, r.kepentingan, r.status]);
-      });
-      var csv = rows.map(function(row) {
-        return row.map(function(cell) { return '"' + String(cell || "").replace(/"/g, '""') + '"'; }).join(",");
-      }).join("\n");
-
-      var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      var link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = "Rekap_Perizinan_Asrama_BBPVP.csv";
-      link.click();
+      if (!skipWaPrompt) {
+        Swal.fire({
+          icon: statusBaru === "Disetujui" ? "success" : "info",
+          title: "Izin " + statusBaru,
+          text: "Kirim notifikasi WhatsApp otomatis ke " + target.nama + " (" + target.hp + ") sekarang?",
+          showCancelButton: true,
+          confirmButtonText: "Kirim WhatsApp",
+          cancelButtonText: "Nanti Saja",
+          confirmButtonColor: "#16a34a",
+          cancelButtonColor: "#64748b"
+        }).then(function(result) {
+          if (result.isConfirmed) {
+            kirimNotifikasiWaPeserta(idIzin);
+          }
+        });
+      }
     }
 
     // =========================================================================
-    // RENDER TAB 3: DATA PESERTA
+    // RENDER TAB 3: CRUD DATA PESERTA (TAMBAH, EDIT, HAPUS)
     // =========================================================================
     function renderTabelPesertaAdmin() {
+      var total = statePeserta.length;
+      var aktif = statePeserta.filter(function(p) { return String(p.status).toLowerCase() === "aktif"; }).length;
+      document.getElementById("statTotalPeserta").textContent = total;
+      document.getElementById("statPesertaAktif").textContent = aktif;
+      document.getElementById("statPesertaNonaktif").textContent = total - aktif;
+
       var q = (document.getElementById("filterCariPeserta").value || "").toLowerCase();
-      var aktif = statePeserta.filter(function(p) { return String(p.status).toLowerCase() === "aktif"; });
-
-      document.getElementById("statTotalPeserta").textContent = statePeserta.length;
-      document.getElementById("statPesertaAktif").textContent = aktif.length;
-      document.getElementById("statPesertaNonaktif").textContent = statePeserta.length - aktif.length;
-
       var filtered = statePeserta.filter(function(p) {
         return !q ||
           p.id.toLowerCase().indexOf(q) !== -1 ||
-          p.nik.toLowerCase().indexOf(q) !== -1 ||
+          String(p.nik).indexOf(q) !== -1 ||
           p.nama.toLowerCase().indexOf(q) !== -1 ||
           p.pelatihan.toLowerCase().indexOf(q) !== -1;
       });
 
       var tbody = document.getElementById("tbodyPesertaAdmin");
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400">Tidak ada data peserta ditemukan.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-400">Tidak ada peserta yang ditemukan.</td></tr>';
         return;
       }
 
       tbody.innerHTML = filtered.map(function(p) {
+        var isAktif = String(p.status).toLowerCase() === "aktif";
         return '<tr class="hover:bg-slate-50/80">' +
-          '<td class="py-3 px-3 font-bold text-slate-900">' + p.id + '</td>' +
-          '<td class="py-3 px-3 text-slate-600 font-mono">' + p.nik + '</td>' +
+          '<td class="py-3 px-3 font-bold text-slate-800">' + p.id + '</td>' +
+          '<td class="py-3 px-3 font-mono text-slate-600">' + p.nik + '</td>' +
           '<td class="py-3 px-3 font-bold text-slate-900">' + p.nama + '</td>' +
-          '<td class="py-3 px-3 text-slate-600">' + p.pelatihan + '</td>' +
-          '<td class="py-3 px-3 text-slate-600">' + p.hp + '</td>' +
-          '<td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">' + p.status + '</span></td>' +
+          '<td class="py-3 px-3 text-slate-600 max-w-[210px]">' + p.pelatihan + '</td>' +
+          '<td class="py-3 px-3 text-slate-700">' + p.hp + '</td>' +
+          '<td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ' + (isAktif ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600") + '">' + p.status + '</span></td>' +
+          '<td class="py-3 px-3 text-right space-x-1 whitespace-nowrap">' +
+            '<button onclick="bukaModalFormPeserta(\'' + p.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold">Edit</button>' +
+            '<button onclick="konfirmasiHapusPeserta(\'' + p.id + '\')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold">Hapus</button>' +
+          '</td>' +
         '</tr>';
       }).join("");
     }
 
-    function bukaModalTambahPeserta() {
-      document.getElementById("modalTambahPeserta").classList.remove("hidden");
+    function generateNextIdPeserta(gender) {
+      var prefix = (String(gender || "L").toUpperCase() === "P") ? "P" : "L";
+      var maxNum = 0;
+      statePeserta.forEach(function(item) {
+        var idStr = String(item.id || "").trim().toUpperCase();
+        var match = idStr.match(/^([LP])-?(\d+)$/);
+        if (match && match[1] === prefix) {
+          var num = parseInt(match[2], 10);
+          if (!isNaN(num) && num > maxNum) maxNum = num;
+        }
+      });
+      var nextNumStr = String(maxNum + 1).padStart(4, "0");
+      return prefix + "-" + nextNumStr;
     }
 
-    function simpanPesertaBaruForm(e) {
+    function perbaruiAutoIdPesertaByGender() {
+      var hiddenId = document.getElementById("editPesertaIdLama").value.trim();
+      if (hiddenId) return; // Jangan ubah ID saat mode Edit
+      var jk = document.getElementById("newPesertaJk").value;
+      document.getElementById("newPesertaId").value = generateNextIdPeserta(jk);
+      sinkronSemuaTombolClear();
+    }
+
+    function bukaModalFormPeserta(idPeserta) {
+      var judul = document.getElementById("judulModalPeserta");
+      var hiddenId = document.getElementById("editPesertaIdLama");
+      var inputIdEl = document.getElementById("newPesertaId");
+      var badgeAutoEl = document.getElementById("badgeAutoIdInfo");
+
+      if (idPeserta) {
+        var p = statePeserta.find(function(x) { return x.id === idPeserta; });
+        if (!p) return;
+        judul.textContent = "Edit Data Peserta (" + p.id + ")";
+        hiddenId.value = p.id;
+        inputIdEl.value = p.id;
+        inputIdEl.disabled = true;
+        inputIdEl.classList.add("bg-slate-100", "text-slate-500", "cursor-not-allowed");
+        if (badgeAutoEl) badgeAutoEl.textContent = "(Terkunci)";
+
+        document.getElementById("newPesertaNik").value = p.nik;
+        document.getElementById("newPesertaNama").value = p.nama;
+        document.getElementById("newPesertaPelatihan").value = p.pelatihan;
+        document.getElementById("newPesertaHp").value = p.hp;
+        document.getElementById("newPesertaJk").value = p.jenisKelamin || "L";
+        document.getElementById("newPesertaStatus").value = p.status || "Aktif";
+        document.getElementById("newPesertaAlamat").value = (p.alamat && p.alamat !== "-") ? p.alamat : "";
+      } else {
+        judul.textContent = "Tambah Peserta Baru";
+        hiddenId.value = "";
+        inputIdEl.disabled = false;
+        inputIdEl.classList.remove("bg-slate-100", "text-slate-500", "cursor-not-allowed");
+        if (badgeAutoEl) badgeAutoEl.textContent = "(Otomatis)";
+
+        document.getElementById("newPesertaJk").value = "L";
+        inputIdEl.value = generateNextIdPeserta("L");
+        document.getElementById("newPesertaNik").value = "";
+        document.getElementById("newPesertaNama").value = "";
+        document.getElementById("newPesertaPelatihan").value = "";
+        document.getElementById("newPesertaHp").value = "";
+        document.getElementById("newPesertaStatus").value = "Aktif";
+        document.getElementById("newPesertaAlamat").value = "";
+      }
+
+      document.getElementById("modalTambahPeserta").classList.remove("hidden");
+      sinkronSemuaTombolClear();
+    }
+
+    function simpanPesertaForm(e) {
       e.preventDefault();
-      var p = {
+      var idLama = document.getElementById("editPesertaIdLama").value.trim();
+      var dataPeserta = {
         id: document.getElementById("newPesertaId").value.trim().toUpperCase(),
         nik: document.getElementById("newPesertaNik").value.trim(),
         nama: document.getElementById("newPesertaNama").value.trim().toUpperCase(),
         pelatihan: document.getElementById("newPesertaPelatihan").value.trim(),
         hp: document.getElementById("newPesertaHp").value.trim(),
         jenisKelamin: document.getElementById("newPesertaJk").value,
-        status: "Aktif"
+        alamat: document.getElementById("newPesertaAlamat").value.trim() || "-",
+        status: document.getElementById("newPesertaStatus").value
       };
 
-      statePeserta.unshift(p);
-      renderTabelPesertaAdmin();
       document.getElementById("modalTambahPeserta").classList.add("hidden");
-      showToast("Peserta " + p.nama + " berhasil ditambahkan.", "OK");
 
-      if (isGasEnvironment()) {
-        google.script.run.tambahPesertaBaru(p);
+      if (idLama) {
+        var idx = statePeserta.findIndex(function(x) { return x.id === idLama; });
+        if (idx !== -1) statePeserta[idx] = dataPeserta;
+        renderTabelPesertaAdmin();
+        showToast("Data peserta " + dataPeserta.nama + " berhasil diperbarui.", "OK");
+
+        if (isGasEnvironment()) {
+          google.script.run.updatePeserta(idLama, dataPeserta);
+        }
+      } else {
+        statePeserta.unshift(dataPeserta);
+        renderTabelPesertaAdmin();
+        showToast("Peserta baru " + dataPeserta.nama + " berhasil ditambahkan.", "OK");
+
+        if (isGasEnvironment()) {
+          google.script.run.tambahPesertaBaru(dataPeserta);
+        }
       }
     }
 
-    function downloadTemplatePesertaCsv() {
-      var csv = "ID Peserta,NIK,Nama Lengkap,Pelatihan,Nomor HP,Tempat,Tanggal Lahir,Jenis Kelamin,Alamat,Email,Status Peserta\n" +
-                "L-0012,3374010101010001,CONTOH NAMA PESERTA,Digital Office Administration,08123456789,SEMARANG,01 JANUARI 2001,L,Semarang,peserta@email.com,Aktif";
-      var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      var link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = "Template_Data_Peserta_BBPVP.csv";
-      link.click();
+    function konfirmasiHapusPeserta(idPeserta) {
+      var p = statePeserta.find(function(x) { return x.id === idPeserta; });
+      if (!p) return;
+
+      Swal.fire({
+        icon: "warning",
+        title: "Hapus Data Peserta?",
+        text: "Data " + p.nama + " (" + p.id + ") akan dihapus dari database.",
+        showCancelButton: true,
+        confirmButtonText: "Ya, Hapus",
+        cancelButtonText: "Batal",
+        confirmButtonColor: "#e11d48",
+        cancelButtonColor: "#64748b"
+      }).then(function(result) {
+        if (result.isConfirmed) {
+          statePeserta = statePeserta.filter(function(x) { return x.id !== idPeserta; });
+          renderTabelPesertaAdmin();
+          showToast("Peserta " + p.nama + " telah dihapus.", "OK");
+
+          if (isGasEnvironment()) {
+            google.script.run.hapusPeserta(idPeserta);
+          }
+        }
+      });
     }
 
-    // =========================================================================
-    // RENDER TAB 4: SURAT IZIN (SIAP DICETAK / DIUNDUH PDF)
-    // =========================================================================
-    function renderDaftarSuratSiapCetak() {
-      var disetujui = statePerizinan.filter(function(x) { return x.status === "Disetujui"; });
-      var box = document.getElementById("listSuratSiapCetak");
+    function ambilDataPerizinanTerfilter() {
+      var q = (document.getElementById("filterCariIzin").value || "").toLowerCase();
+      var st = document.getElementById("filterStatusIzin").value;
+      return statePerizinan.filter(function(item) {
+        var matchQ = !q ||
+          item.nama.toLowerCase().indexOf(q) !== -1 ||
+          item.idIzin.toLowerCase().indexOf(q) !== -1 ||
+          item.pelatihan.toLowerCase().indexOf(q) !== -1;
+        var matchSt = (st === "ALL") || (item.status === st);
+        return matchQ && matchSt;
+      });
+    }
 
-      if (!disetujui.length) {
-        box.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">Belum ada surat izin berstatus Disetujui.</div>';
+    function eksporExcelPerizinan() {
+      var dataList = ambilDataPerizinanTerfilter();
+      if (!dataList.length) {
+        showToast("Tidak ada data perizinan untuk diekspor.", "!");
         return;
       }
 
-      box.innerHTML = disetujui.map(function(item) {
+      var rows = dataList.map(function(r, idx) {
+        return {
+          "No": idx + 1,
+          "ID Izin": r.idIzin,
+          "Waktu Pengajuan": r.timestamp,
+          "Nama Peserta": r.nama,
+          "Program Pelatihan": r.pelatihan,
+          "Tanggal Keluar": formatTanggalIndo(r.tglKeluar),
+          "Tanggal Masuk": formatTanggalIndo(r.tglMasuk),
+          "Alamat Tujuan": r.alamat,
+          "Nomor HP": r.hp,
+          "Kepentingan": r.kepentingan,
+          "Status": r.status
+        };
+      });
+
+      var ws = XLSX.utils.json_to_sheet(rows);
+      ws["!cols"] = [
+        { wch: 5 }, { wch: 18 }, { wch: 22 }, { wch: 28 }, { wch: 35 },
+        { wch: 16 }, { wch: 16 }, { wch: 32 }, { wch: 15 }, { wch: 30 }, { wch: 20 }
+      ];
+      var wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Rekap Perizinan");
+      XLSX.writeFile(wb, "Rekap_Perizinan_Asrama_BBPVP.xlsx");
+      showToast("File Excel (.xlsx) rekap perizinan berhasil diunduh!", "OK");
+    }
+
+    function eksporPdfPerizinan() {
+      var dataList = ambilDataPerizinanTerfilter();
+      if (!dataList.length) {
+        showToast("Tidak ada data perizinan untuk diekspor.", "!");
+        return;
+      }
+
+      Swal.fire({
+        title: "Menyiapkan Laporan PDF...",
+        text: "Mohon tunggu sebentar, sistem sedang menyusun rekap perizinan.",
+        allowOutsideClick: false,
+        didOpen: function() {
+          Swal.showLoading();
+        }
+      });
+
+      var tglCetak = formatTanggalIndo(new Date().toISOString().split("T")[0]);
+
+      var tableRowsHtml = dataList.map(function(r, idx) {
+        return '<tr>' +
+          '<td style="border:1px solid #cbd5e1;padding:6px;text-align:center;">' + (idx + 1) + '</td>' +
+          '<td style="border:1px solid #cbd5e1;padding:6px;"><strong>' + r.nama + '</strong><br><span style="color:#64748b;font-size:8pt;">' + r.idIzin + '</span></td>' +
+          '<td style="border:1px solid #cbd5e1;padding:6px;">' + r.pelatihan + '</td>' +
+          '<td style="border:1px solid #cbd5e1;padding:6px;white-space:nowrap;">' + formatTanggalIndo(r.tglKeluar) + '<br>s.d. ' + formatTanggalIndo(r.tglMasuk) + '</td>' +
+          '<td style="border:1px solid #cbd5e1;padding:6px;">' + r.kepentingan + '</td>' +
+          '<td style="border:1px solid #cbd5e1;padding:6px;text-align:center;font-weight:bold;">' + r.status + '</td>' +
+        '</tr>';
+      }).join("");
+
+      var overlay = document.createElement("div");
+      overlay.style.position = "fixed";
+      overlay.style.inset = "0";
+      overlay.style.zIndex = "9998";
+      overlay.style.background = "rgba(15, 23, 42, 0.45)";
+      overlay.style.overflow = "auto";
+      overlay.style.display = "flex";
+      overlay.style.justifyContent = "center";
+      overlay.style.alignItems = "flex-start";
+      overlay.style.padding = "20px";
+
+      var wrap = document.createElement("div");
+      wrap.style.width = "1020px";
+      wrap.style.background = "#ffffff";
+      wrap.style.padding = "24px";
+      wrap.style.fontFamily = "Arial, sans-serif";
+      wrap.style.color = "#0f172a";
+
+      wrap.innerHTML = '<div style="border-bottom:2px solid #0f172a;padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">' +
+        '<div>' +
+          '<div style="font-size:10pt;font-weight:bold;color:#12559c;">KEMENTERIAN KETENAGAKERJAAN RI &bull; BBPVP SEMARANG</div>' +
+          '<div style="font-size:14pt;font-weight:bold;margin-top:2px;">REKAPITULASI PERIZINAN MENINGGALKAN ASRAMA</div>' +
+        '</div>' +
+        '<div style="font-size:9pt;color:#475569;text-align:right;">Dicetak: ' + tglCetak + '<br>Total Data: <strong>' + dataList.length + '</strong></div>' +
+      '</div>' +
+      '<table style="width:100%;border-collapse:collapse;font-size:8.5pt;">' +
+        '<thead>' +
+          '<tr style="background:#f1f5f9;font-weight:bold;">' +
+            '<th style="border:1px solid #cbd5e1;padding:6px;width:32px;">No</th>' +
+            '<th style="border:1px solid #cbd5e1;padding:6px;">Peserta / ID Izin</th>' +
+            '<th style="border:1px solid #cbd5e1;padding:6px;">Program Pelatihan</th>' +
+            '<th style="border:1px solid #cbd5e1;padding:6px;">Tanggal Izin</th>' +
+            '<th style="border:1px solid #cbd5e1;padding:6px;">Kepentingan</th>' +
+            '<th style="border:1px solid #cbd5e1;padding:6px;width:95px;">Status</th>' +
+          '</tr>' +
+        '</thead>' +
+        '<tbody>' + tableRowsHtml + '</tbody>' +
+      '</table>';
+
+      overlay.appendChild(wrap);
+      document.body.appendChild(overlay);
+
+      setTimeout(function() {
+        html2pdf().set({
+          margin: 8,
+          filename: "Rekap_Perizinan_Asrama_BBPVP.pdf",
+          image: { type: "jpeg", quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true, logging: false, scrollX: 0, scrollY: 0 },
+          jsPDF: { unit: "mm", format: "a4", orientation: "landscape" }
+        }).from(wrap).save().then(function() {
+          if (overlay.parentNode) document.body.removeChild(overlay);
+          Swal.fire({
+            icon: "success",
+            title: "Ekspor PDF Berhasil!",
+            text: "File Rekap_Perizinan_Asrama_BBPVP.pdf (" + dataList.length + " baris) berhasil diunduh.",
+            confirmButtonColor: "#0f172a"
+          });
+        }).catch(function() {
+          if (overlay.parentNode) document.body.removeChild(overlay);
+          Swal.fire({
+            icon: "error",
+            title: "Gagal Ekspor PDF",
+            text: "Terjadi kendala saat membuat file PDF rekap perizinan.",
+            confirmButtonColor: "#0f172a"
+          });
+        });
+      }, 250);
+    }
+
+    // =========================================================================
+    // RENDER TAB 4: ARSIP PERIZINAN (TOGGLE NON AKTIFKAN / AKTIFKAN)
+    // =========================================================================
+    function toggleStatusArsipSurat(idIzin) {
+      var target = statePerizinan.find(function(x) { return x.idIzin === idIzin; });
+      if (!target) return;
+      var statusTujuan = (target.status === "Non Aktif") ? "Disetujui" : "Non Aktif";
+      ubahStatusIzinAdmin(idIzin, statusTujuan, true);
+    }
+
+    function renderDaftarSuratSiapCetak() {
+      var arsipList = statePerizinan.filter(function(x) {
+        return x.status === "Disetujui" || x.status === "Non Aktif";
+      });
+      var box = document.getElementById("listSuratSiapCetak");
+      if (!arsipList.length) {
+        box.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">Belum ada arsip surat izin berstatus Disetujui / Non Aktif.</div>';
+        return;
+      }
+
+      box.innerHTML = arsipList.map(function(item) {
+        var lewatTanggal = cekApakahMelewatiHariIni(item.tglMasuk);
+        var sudahNonAktif = (item.status === "Non Aktif");
+
+        var badgeStatusSurat = "";
+        if (sudahNonAktif) {
+          badgeStatusSurat = '<span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">Non Aktif</span>';
+        } else if (lewatTanggal) {
+          badgeStatusSurat = '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Melewati Tanggal Masuk</span>';
+        } else {
+          badgeStatusSurat = '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Aktif</span>';
+        }
+
+        var tombolToggleAktif = sudahNonAktif
+          ? '<button onclick="toggleStatusArsipSurat(\'' + item.idIzin + '\')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Aktifkan</button>'
+          : '<button onclick="toggleStatusArsipSurat(\'' + item.idIzin + '\')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">Non Aktifkan</button>';
+
+        var disabledAttr = sudahNonAktif ? 'disabled ' : '';
+        var disabledStyle = sudahNonAktif ? ' opacity-40 cursor-not-allowed' : '';
+
         return '<div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
-          '<div>' +
-            '<div class="text-sm font-extrabold text-slate-900">' + item.nama + '</div>' +
-            '<div class="text-xs text-slate-500 mt-0.5">' + item.idIzin + ' &bull; ' + formatTanggalIndo(item.tglKeluar) + ' s.d. ' + formatTanggalIndo(item.tglMasuk) + '</div>' +
+          '<div class="' + (sudahNonAktif ? 'opacity-65' : '') + '">' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+              '<span class="text-xs sm:text-sm font-extrabold text-slate-900">' + item.nama + '</span>' +
+              badgeStatusSurat +
+            '</div>' +
+            '<div class="text-[11px] text-slate-500 mt-0.5">' + item.idIzin + ' &bull; ' + formatTanggalIndo(item.tglKeluar) + ' s.d. ' + formatTanggalIndo(item.tglMasuk) + '</div>' +
           '</div>' +
-          '<div class="flex flex-wrap gap-2">' +
-            '<button onclick="bukaPratinjauCetak(\'' + item.idIzin + '\')" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 text-xs font-bold transition">Pratinjau A4</button>' +
-            '<button onclick="unduhFileSuratLangsung(\'' + item.idIzin + '\', \'pdf\')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">Unduh PDF</button>' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+            tombolToggleAktif +
+            '<button ' + disabledAttr + 'onclick="kirimNotifikasiWaPeserta(\'' + item.idIzin + '\')" class="px-3.5 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold transition' + disabledStyle + '">Kirim WA</button>' +
+            '<button ' + disabledAttr + 'onclick="bukaPratinjauCetak(\'' + item.idIzin + '\')" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition' + disabledStyle + '">Pratinjau A4</button>' +
+            '<button ' + disabledAttr + 'onclick="unduhFileSuratLangsung(\'' + item.idIzin + '\', \'pdf\')" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition' + disabledStyle + '">Unduh PDF</button>' +
           '</div>' +
         '</div>';
       }).join("");
     }
 
     // =========================================================================
-    // RENDER TAB 5: PENGATURAN PENANDATANGAN SURAT & QR CODE PEJABAT
+    // RENDER TAB 5: PENGATURAN PENANDATANGAN & SISTEM
     // =========================================================================
     function renderPengaturanPejabat() {
       var list = statePejabat.length ? statePejabat : FALLBACK_PEJABAT;
-      var select = document.getElementById("selectPejabatAktif");
-
-      select.innerHTML = list.map(function(p) {
-        var sel = (p.id === statePejabatAktifId) ? " selected" : "";
-        return '<option value="' + p.id + '"' + sel + '>' + p.nama + ' &mdash; ' + p.nip + '</option>';
-      }).join("");
-
       document.getElementById("statTotalPejabat").textContent = list.length;
+
+      var select = document.getElementById("selectPejabatAktif");
+      select.innerHTML = list.map(function(p) {
+        var sel = (p.id === statePejabatAktifId) ? "selected" : "";
+        return '<option value="' + p.id + '" ' + sel + '>' + p.nama + ' — ' + p.nip + '</option>';
+      }).join("");
 
       var tbody = document.getElementById("tbodyPejabatAdmin");
       tbody.innerHTML = list.map(function(p) {
@@ -1899,41 +2563,44 @@
         '</tr>';
       }).join("");
 
+      var inputWa = document.getElementById("inputWaAdminAsrama");
+      if (inputWa) inputWa.value = stateWaAdmin;
+      var inputUser = document.getElementById("inputCfgAdminUser");
+      if (inputUser) inputUser.value = stateAdminUser;
+      var inputPass = document.getElementById("inputCfgAdminPass");
+      if (inputPass) inputPass.value = stateAdminPass;
+      var inputMax = document.getElementById("inputCfgMaxIzin");
+      if (inputMax) inputMax.value = MAX_KUOTA_IZIN;
+      var inputJam = document.getElementById("inputCfgJamMalam");
+      if (inputJam) inputJam.value = stateJamMalamTeks;
+      var inputSsId = document.getElementById("inputCfgSpreadsheetId");
+      if (inputSsId) inputSsId.value = stateSpreadsheetId;
+
+      updateLinkBukaDatabase(stateSpreadsheetId);
+      sinkronSemuaTombolClear();
       updatePratinjauPejabat();
     }
 
     function updatePratinjauPejabat() {
       var list = statePejabat.length ? statePejabat : FALLBACK_PEJABAT;
-      var selectedId = document.getElementById("selectPejabatAktif").value;
-      var pejabat = list.find(function(p) { return p.id === selectedId; }) || list[0];
-      if (!pejabat) return;
+      var selectedId = document.getElementById("selectPejabatAktif").value || statePejabatAktifId;
+      var p = list.find(function(x) { return x.id === selectedId; }) || list[0];
+      if (!p) return;
 
-      document.getElementById("previewPejabatNama").textContent = pejabat.nama;
-      document.getElementById("previewPejabatJabatan").textContent = pejabat.jabatan;
-      document.getElementById("previewPejabatNip").textContent = pejabat.nip;
+      document.getElementById("previewPejabatNama").textContent = p.nama;
+      document.getElementById("previewPejabatNip").textContent = p.nip;
+      document.getElementById("previewPejabatJabatan").textContent = p.jabatan;
 
       var qrBox = document.getElementById("qrCodePejabatPreview");
       qrBox.innerHTML = "";
-      var payloadQr = "BBPVP SEMARANG - KEMNAKER RI\\nID Pejabat: " + pejabat.id + "\\nNama: " + pejabat.nama + "\\nNIP: " + pejabat.nip + "\\nJabatan: " + pejabat.jabatan;
-
       new QRCode(qrBox, {
-        text: payloadQr,
-        width: 112,
-        height: 112,
+        text: "BBPVP SEMARANG\\nPejabat: " + p.nama + "\\nNIP: " + p.nip + "\\nJabatan: " + p.jabatan,
+        width: 110,
+        height: 110,
         colorDark: "#0f172a",
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.M
       });
-    }
-
-    function simpanPejabatAktifKeServer() {
-      var selectedId = document.getElementById("selectPejabatAktif").value;
-      statePejabatAktifId = selectedId;
-      showToast("Pejabat penandatangan aktif berhasil disimpan.", "OK");
-
-      if (isGasEnvironment()) {
-        google.script.run.simpanPengaturanPejabatAktif(selectedId);
-      }
     }
 
     function bukaModalTambahPejabat() {
@@ -1960,7 +2627,46 @@
         dataBaru.id = "pejabat-" + Date.now();
         statePejabat.push(dataBaru);
         renderPengaturanPejabat();
-        showToast("Pejabat baru berhasil ditambahkan.", "OK");
+        showToast("Pejabat baru ditambahkan.", "OK");
+      }
+    }
+
+    function simpanPejabatAktifKeServer() {
+      var selectedId = document.getElementById("selectPejabatAktif").value;
+      var waInput = document.getElementById("inputWaAdminAsrama").value.trim();
+      var userInput = document.getElementById("inputCfgAdminUser").value.trim() || "admin";
+      var passInput = document.getElementById("inputCfgAdminPass").value.trim() || "bbpvp2026";
+      var maxInput = parseInt(document.getElementById("inputCfgMaxIzin").value, 10) || 2;
+      var jamInput = document.getElementById("inputCfgJamMalam").value.trim() || stateJamMalamTeks;
+      var ssIdInput = document.getElementById("inputCfgSpreadsheetId").value.trim() || stateSpreadsheetId;
+
+      statePejabatAktifId = selectedId;
+      if (waInput) stateWaAdmin = normalisasiNomorWa(waInput);
+      stateAdminUser = userInput;
+      stateAdminPass = passInput;
+      MAX_KUOTA_IZIN = maxInput;
+      stateJamMalamTeks = jamInput;
+      stateSpreadsheetId = ssIdInput;
+      updateLinkBukaDatabase(stateSpreadsheetId);
+
+      var payloadCfg = {
+        PEJABAT_AKTIF_ID: statePejabatAktifId,
+        DEFAULT_WA_ADMIN: stateWaAdmin,
+        ADMIN_USER: stateAdminUser,
+        ADMIN_PASS: stateAdminPass,
+        MAX_IZIN_PER_PESERTA: String(MAX_KUOTA_IZIN),
+        JAM_MALAM_TEKS: stateJamMalamTeks,
+        SPREADSHEET_ID: stateSpreadsheetId
+      };
+
+      if (isGasEnvironment()) {
+        google.script.run.withSuccessHandler(function() {
+          showToast("Seluruh pengaturan berhasil disimpan ke Sheet Pengaturan.", "OK");
+        }).withFailureHandler(function(err) {
+          showToast("Gagal menyimpan pengaturan: " + err.message, "X");
+        }).simpanSemuaPengaturanSistem(payloadCfg);
+      } else {
+        showToast("Pengaturan berhasil diperbarui.", "OK");
       }
     }
 
@@ -2023,7 +2729,7 @@
         '<div class="catatan-box">' +
           '<strong>*Catatan</strong><br>' +
           '- Apabila terjadi sesuatu hal di luar lingkungan BBPVP Semarang menjadi tanggung jawab masing-masing peserta.<br>' +
-          '- Peserta wajib berada di asrama pada hari Minggu malam maksimal pukul 21.00 WIB.' +
+          '- ' + stateJamMalamTeks +
         '</div>';
     }
 
@@ -2101,7 +2807,6 @@
         setTimeout(function() {
           var sourceEl = document.getElementById("a4SheetElement");
 
-          // Buat wrapper khusus di luar viewport scroll agar html2canvas tidak terpotong di HP/PC
           var exportHost = document.createElement("div");
           exportHost.style.position = "fixed";
           exportHost.style.left = "-10000px";
@@ -2120,19 +2825,6 @@
           clonedSheet.style.padding = "22px 28px";
           clonedSheet.style.boxShadow = "none";
           clonedSheet.style.boxSizing = "border-box";
-
-          // Salin isi canvas QR Code ke elemen kloningan karena cloneNode tidak menyalin bitmap canvas
-          var origCanvases = sourceEl.querySelectorAll("canvas");
-          var cloneCanvases = clonedSheet.querySelectorAll("canvas");
-          for (var i = 0; i < origCanvases.length; i++) {
-            if (cloneCanvases[i]) {
-              var imgQr = document.createElement("img");
-              imgQr.src = origCanvases[i].toDataURL("image/png");
-              imgQr.style.width = "46px";
-              imgQr.style.height = "46px";
-              cloneCanvases[i].parentNode.replaceChild(imgQr, cloneCanvases[i]);
-            }
-          }
 
           exportHost.appendChild(clonedSheet);
           document.body.appendChild(exportHost);
