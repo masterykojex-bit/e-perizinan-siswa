@@ -279,13 +279,17 @@
 
     .ttd-nama {
       font-weight: 700;
-      text-decoration: underline;
-      line-height: 1.2;
+      display: inline-block;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 1.5px;
+      margin-bottom: 2.5px;
+      line-height: 1.25;
     }
 
     .ttd-nip {
       font-size: 7.4pt;
-      line-height: 1.2;
+      line-height: 1.25;
+      margin-top: 1px;
     }
 
     .catatan-surat {
@@ -546,34 +550,32 @@
 
       <!-- Menu Utama Sidebar -->
       <div class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-        <div class="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">Menu Utama</div>
+        <div class="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 text-left">Menu Utama</div>
 
-        <button onclick="switchAdminTab('dashboard')" id="sideBtnDashboard" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 text-white transition cursor-pointer">
+        <button onclick="switchAdminTab('dashboard')" id="sideBtnDashboard" class="w-full flex items-center justify-start text-left gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 text-white transition cursor-pointer">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z"/></svg>
-          <span class="truncate">Dashboard</span>
+          <span class="truncate flex-1 text-left">Dashboard</span>
         </button>
 
-        <button onclick="switchAdminTab('pengajuan')" id="sideBtnPengajuan" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer">
-          <span class="flex items-center gap-3 truncate">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z"/></svg>
-            <span class="truncate">Pengajuan Izin</span>
-          </span>
-          <span id="badgePendingCount" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-slate-950">0</span>
+        <button onclick="switchAdminTab('pengajuan')" id="sideBtnPengajuan" class="w-full flex items-center justify-start text-left gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z"/></svg>
+          <span class="truncate flex-1 text-left">Pengajuan Izin</span>
+          <span id="badgePendingCount" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-slate-950 shrink-0">0</span>
         </button>
 
-        <button onclick="switchAdminTab('peserta')" id="sideBtnPeserta" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer">
+        <button onclick="switchAdminTab('peserta')" id="sideBtnPeserta" class="w-full flex items-center justify-start text-left gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg>
-          <span class="truncate">Data Peserta</span>
+          <span class="truncate flex-1 text-left">Data Peserta</span>
         </button>
 
-        <button onclick="switchAdminTab('surat')" id="sideBtnSurat" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer">
+        <button onclick="switchAdminTab('surat')" id="sideBtnSurat" class="w-full flex items-center justify-start text-left gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z"/></svg>
-          <span class="truncate">Surat Izin &amp; Arsip</span>
+          <span class="truncate flex-1 text-left">Surat Izin &amp; Arsip</span>
         </button>
 
-        <button onclick="switchAdminTab('pejabat')" id="sideBtnPejabat" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer">
+        <button onclick="switchAdminTab('pejabat')" id="sideBtnPejabat" class="w-full flex items-center justify-start text-left gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
-          <span class="truncate">Pengaturan</span>
+          <span class="truncate flex-1 text-left">Pengaturan</span>
         </button>
       </div>
 
@@ -614,9 +616,6 @@
             <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
             <span>Sinkron Data</span>
           </button>
-          <button onclick="bukaModalPengajuan()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
-            <span>+ Input Izin</span>
-          </button>
         </div>
       </header>
 
@@ -646,6 +645,52 @@
               <div class="text-xs font-semibold text-rose-700">Izin Ditolak / Non Aktif</div>
               <div id="statDitolak" class="text-3xl font-extrabold text-rose-600 mt-2">0</div>
               <div class="text-[11px] text-rose-600/80 mt-1">Permohonan tidak disetujui / selesai</div>
+            </div>
+          </div>
+
+          <!-- Papan Status Penghuni Asrama Hari Ini & Grafik Statistik per Pelatihan -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Papan Status Penghuni Asrama Real-Time -->
+            <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-bold text-slate-900 text-sm">Status Penghuni Asrama Hari Ini</h3>
+                  <span id="badgeTanggalHariIni" class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-[10px] font-bold">Hari Ini</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Pemantauan posisi peserta berdasarkan jadwal izin aktif.</p>
+
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                  <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80">
+                    <div class="text-[11px] font-semibold text-emerald-800">Di Dalam Asrama</div>
+                    <div id="statDiDalamAsrama" class="text-2xl font-extrabold text-emerald-700 mt-1">0</div>
+                    <div class="text-[10px] text-emerald-700/80">Peserta berada di asrama</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80">
+                    <div class="text-[11px] font-semibold text-amber-800">Sedang Keluar Izin</div>
+                    <div id="statDiLuarAsrama" class="text-2xl font-extrabold text-amber-700 mt-1">0</div>
+                    <div class="text-[10px] text-amber-700/80">Izin aktif hari ini</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="border-t border-slate-100 pt-3">
+                <div class="text-[11px] font-bold text-slate-700 mb-2">Daftar Peserta Sedang di Luar Asrama:</div>
+                <div id="listPesertaKeluarHariIni" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
+              </div>
+            </div>
+
+            <!-- Grafik Statistik Perizinan per Program Pelatihan -->
+            <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm">Komposisi Penghuni Asrama per Program Pelatihan</h3>
+                  <p class="text-xs text-slate-500">Perbandingan peserta di dalam asrama vs sedang keluar izin hari ini di seluruh kejuruan</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-bold">Semua Program</span>
+              </div>
+              <div class="relative w-full h-64">
+                <canvas id="chartIzinPelatihan"></canvas>
+              </div>
             </div>
           </div>
 
@@ -727,44 +772,77 @@
           </div>
         </div>
 
-        <!-- TAB ADMIN 3: DATA PESERTA (CRUD LENGKAP) -->
+        <!-- TAB ADMIN 3: DATA PESERTA (CRUD LENGKAP + IMPORT EXCEL) -->
         <div id="adminTabPeserta" class="hidden space-y-5">
+          <!-- Kartu Ringkasan Dinamis Data Peserta (Otomatis Berubah Sesuai Filter) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs">
+              <div class="text-[11px] font-semibold text-slate-500">Peserta Ditampilkan</div>
+              <div id="cardPesertaTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+              <div id="cardPesertaAktifSub" class="text-[11px] text-emerald-600 font-medium mt-0.5">0 Aktif &bull; 0 Non Aktif</div>
+            </div>
+            <div class="bg-white border border-blue-200/90 rounded-2xl p-4 shadow-xs">
+              <div class="text-[11px] font-semibold text-blue-700">Asrama Putra (L)</div>
+              <div id="cardPesertaPutra" class="text-2xl font-extrabold text-blue-700 mt-1">0</div>
+              <div class="text-[11px] text-blue-600/80 mt-0.5">Peserta laki-laki</div>
+            </div>
+            <div class="bg-white border border-pink-200/90 rounded-2xl p-4 shadow-xs">
+              <div class="text-[11px] font-semibold text-pink-700">Asrama Putri (P)</div>
+              <div id="cardPesertaPutri" class="text-2xl font-extrabold text-pink-700 mt-1">0</div>
+              <div class="text-[11px] text-pink-600/80 mt-0.5">Peserta perempuan</div>
+            </div>
+            <div class="bg-white border border-indigo-200/90 rounded-2xl p-4 shadow-xs">
+              <div class="text-[11px] font-semibold text-indigo-700">Program Pelatihan</div>
+              <div id="cardPesertaProgram" class="text-2xl font-extrabold text-indigo-700 mt-1">0</div>
+              <div class="text-[11px] text-indigo-600/80 mt-0.5">Kelas kejuruan terdata</div>
+            </div>
+          </div>
+
           <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs space-y-4">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div>
-                <h2 class="font-bold text-slate-900 text-base">Master Data Peserta Pelatihan</h2>
-                <p class="text-xs text-slate-500">Kelola data peserta asrama (Tambah, Edit, dan Hapus data tersinkron ke Google Sheets).</p>
+                <h2 class="font-bold text-slate-900 text-base">Daftar Peserta Pelatihan Berasrama</h2>
+                <p class="text-xs text-slate-500">Kelola data peserta secara manual maupun import massal via file Excel (.xlsx).</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <button onclick="muatSemuaDataAdmin(true, this)" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition cursor-pointer">
                   Muat Ulang
                 </button>
-                <button onclick="bukaModalTambahPeserta()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+                <button onclick="unduhTemplateExcelPeserta()" class="px-3.5 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold transition cursor-pointer">
+                  Template Excel
+                </button>
+                <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer">
+                  <span>Import Excel</span>
+                  <input type="file" accept=".xlsx,.xls,.csv" onchange="handleFileImportExcelPeserta(event)" class="hidden">
+                </label>
+                <button onclick="bukaModalTambahPeserta()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
                   + Tambah Peserta
                 </button>
               </div>
             </div>
 
+            <!-- Filter Bar Data Peserta -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
               <div class="sm:col-span-2 clearable-wrap">
-                <input type="text" id="filterCariPeserta" oninput="renderTabelPesertaAdmin()" placeholder="Cari NIK, Nama Lengkap, ID Peserta, atau Program Pelatihan..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-600">
+                <input type="text" id="filterCariPeserta" oninput="renderTabelPesertaAdmin()" placeholder="Cari nama peserta, NIK, ID peserta, atau program pelatihan..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-blue-600">
                 <button type="button" class="clear-input-btn" title="Bersihkan">&times;</button>
               </div>
               <select id="filterGenderPeserta" onchange="renderTabelPesertaAdmin()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs bg-white focus:outline-none focus:border-blue-600">
-                <option value="SEMUA">Semua Asrama (Putra &amp; Putri)</option>
+                <option value="SEMUA">Semua Gender (L &amp; P)</option>
                 <option value="L">Asrama Putra (L)</option>
                 <option value="P">Asrama Putri (P)</option>
               </select>
             </div>
 
+            <!-- Tabel Data Peserta -->
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500 bg-slate-50/70">
                     <th class="py-3 px-3">ID &amp; NIK</th>
-                    <th class="py-3 px-3">Nama Peserta</th>
+                    <th class="py-3 px-3">Nama Lengkap</th>
                     <th class="py-3 px-3">Program Pelatihan</th>
-                    <th class="py-3 px-3">No. HP &amp; Alamat</th>
+                    <th class="py-3 px-3">Kontak &amp; Alamat</th>
                     <th class="py-3 px-3">Status</th>
                     <th class="py-3 px-3 text-right">Aksi</th>
                   </tr>
@@ -1063,6 +1141,40 @@
           </div>
         </div>
 
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Tempat Lahir</label>
+            <div class="clearable-wrap">
+              <input type="text" id="crudPesertaTempat" placeholder="Contoh: Semarang" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+              <button type="button" class="clear-input-btn">&times;</button>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Tanggal Lahir</label>
+            <div class="clearable-wrap">
+              <input type="text" id="crudPesertaTglLahir" placeholder="Contoh: 15-08-2002" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+              <button type="button" class="clear-input-btn">&times;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Email</label>
+            <div class="clearable-wrap">
+              <input type="email" id="crudPesertaEmail" placeholder="peserta@email.com" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+              <button type="button" class="clear-input-btn">&times;</button>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nama Orang Tua</label>
+            <div class="clearable-wrap">
+              <input type="text" id="crudPesertaOrtu" placeholder="Nama Ayah / Ibu" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+              <button type="button" class="clear-input-btn">&times;</button>
+            </div>
+          </div>
+        </div>
+
         <div>
           <label class="block font-semibold text-slate-700 mb-1">Alamat Domisili</label>
           <div class="clearable-wrap is-textarea">
@@ -1244,6 +1356,7 @@
         else if (action === "tambahPesertaBaru") runner.tambahPesertaBaru(payloadObj.payload);
         else if (action === "updatePeserta") runner.updatePeserta(payloadObj.idLama, payloadObj.payload);
         else if (action === "hapusPeserta") runner.hapusPeserta(payloadObj.idPeserta);
+        else if (action === "importPesertaMassal") runner.importPesertaMassal(payloadObj.listPeserta);
         else if (action === "tambahPejabatBaru") runner.tambahPejabatBaru(payloadObj.payload);
         else if (action === "simpanSemuaPengaturanSistem") runner.simpanSemuaPengaturanSistem(payloadObj.payload);
         return;
@@ -1844,9 +1957,9 @@
         if (panel) panel.classList.toggle("hidden", !active);
         if (btn) {
           if (active) {
-            btn.className = "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 text-white transition cursor-pointer";
+            btn.className = "w-full flex items-center justify-start text-left gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold bg-blue-600 text-white transition cursor-pointer";
           } else {
-            btn.className = "w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer";
+            btn.className = "w-full flex items-center justify-start text-left gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 hover:text-white transition cursor-pointer";
           }
         }
       });
@@ -1920,6 +2033,124 @@
       }, checkSelesaiSemua);
     }
 
+    var chartIzinPelatihanInstance = null;
+
+    function cekPesertaSedangKeluarHariIni() {
+      var now = new Date();
+      var yyyy = now.getFullYear();
+      var mm = String(now.getMonth() + 1).padStart(2, "0");
+      var dd = String(now.getDate()).padStart(2, "0");
+      var todayStr = yyyy + "-" + mm + "-" + dd;
+
+      return statePerizinan.filter(function(item) {
+        if (item.status !== "Disetujui") return false;
+        var k = String(item.tglKeluar || "").trim();
+        var m = String(item.tglMasuk || "").trim();
+        if (!k || !m) return false;
+        return (k <= todayStr && todayStr <= m);
+      });
+    }
+
+    function renderChartIzinPerPelatihan() {
+      var canvas = document.getElementById("chartIzinPelatihan");
+      if (!canvas || typeof Chart === "undefined") return;
+
+      var sedangKeluarList = cekPesertaSedangKeluarHariIni();
+      var keluarSetNama = new Set(sedangKeluarList.map(function(x) {
+        return String(x.nama || "").trim().toUpperCase();
+      }));
+
+      // Kumpulkan seluruh program pelatihan dari Master Data Peserta maupun Log Perizinan
+      var statsMap = {};
+      statePeserta.forEach(function(p) {
+        if (String(p.status).toLowerCase() !== "aktif") return;
+        var prog = String(p.pelatihan || "Lainnya").trim();
+        if (!statsMap[prog]) statsMap[prog] = { diAsrama: 0, sedangIzin: 0 };
+        var namaUp = String(p.nama || "").trim().toUpperCase();
+        if (keluarSetNama.has(namaUp)) {
+          statsMap[prog].sedangIzin++;
+        } else {
+          statsMap[prog].diAsrama++;
+        }
+      });
+
+      // Pastikan program dari log izin yang mungkin belum ada di daftar aktif tetap tercantum
+      statePerizinan.forEach(function(item) {
+        var prog = String(item.pelatihan || "Lainnya").trim();
+        if (!statsMap[prog]) statsMap[prog] = { diAsrama: 0, sedangIzin: 0 };
+      });
+
+      var labels = Object.keys(statsMap);
+      if (labels.length === 0) {
+        labels = ["Belum Ada Program"];
+        statsMap["Belum Ada Program"] = { diAsrama: 0, sedangIzin: 0 };
+      }
+
+      var dataDiAsrama = labels.map(function(k) { return statsMap[k].diAsrama; });
+      var dataSedangIzin = labels.map(function(k) { return statsMap[k].sedangIzin; });
+
+      var shortLabels = labels.map(function(l) {
+        return l.length > 22 ? l.substring(0, 20) + "..." : l;
+      });
+
+      if (chartIzinPelatihanInstance) {
+        chartIzinPelatihanInstance.destroy();
+      }
+
+      chartIzinPelatihanInstance = new Chart(canvas.getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: shortLabels,
+          datasets: [
+            {
+              label: "Di Dalam Asrama",
+              data: dataDiAsrama,
+              backgroundColor: "#10b981",
+              borderRadius: 6,
+              maxBarThickness: 28
+            },
+            {
+              label: "Sedang Keluar Izin",
+              data: dataSedangIzin,
+              backgroundColor: "#f59e0b",
+              borderRadius: 6,
+              maxBarThickness: 28
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: "top",
+              labels: { boxWidth: 12, font: { size: 11, weight: "600" } }
+            },
+            tooltip: {
+              callbacks: {
+                title: function(ctx) {
+                  var idx = ctx[0].dataIndex;
+                  return labels[idx] || "";
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { stepSize: 1, precision: 0, font: { size: 11 } },
+              grid: { color: "#f1f5f9" }
+            },
+            x: {
+              ticks: { font: { size: 10 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
     function renderRingkasanDashboard() {
       var menunggu = statePerizinan.filter(function(x) { return x.status === "Menunggu Persetujuan"; }).length;
       var disetujui = statePerizinan.filter(function(x) { return x.status === "Disetujui"; }).length;
@@ -1930,6 +2161,41 @@
       document.getElementById("statDisetujui").textContent = disetujui;
       document.getElementById("statDitolak").textContent = ditolak;
       document.getElementById("badgePendingCount").textContent = menunggu;
+
+      // Update Papan Status Penghuni Asrama Hari Ini
+      var todayIso = new Date().toISOString().split("T")[0];
+      var badgeTgl = document.getElementById("badgeTanggalHariIni");
+      if (badgeTgl) badgeTgl.textContent = formatTanggalIndo(todayIso);
+
+      var aktifPesertaCount = statePeserta.filter(function(p) { return String(p.status).toLowerCase() === "aktif"; }).length;
+      var sedangKeluarList = cekPesertaSedangKeluarHariIni();
+      var diDalamCount = Math.max(0, aktifPesertaCount - sedangKeluarList.length);
+
+      var elDalam = document.getElementById("statDiDalamAsrama");
+      var elLuar = document.getElementById("statDiLuarAsrama");
+      var elListKeluar = document.getElementById("listPesertaKeluarHariIni");
+
+      if (elDalam) elDalam.textContent = diDalamCount;
+      if (elLuar) elLuar.textContent = sedangKeluarList.length;
+
+      if (elListKeluar) {
+        if (sedangKeluarList.length === 0) {
+          elListKeluar.innerHTML = '<div class="py-3 text-center text-[11px] text-slate-400 bg-slate-50 rounded-xl">Seluruh peserta aktif berada di dalam asrama hari ini.</div>';
+        } else {
+          elListKeluar.innerHTML = sedangKeluarList.map(function(item) {
+            return '<div class="p-2.5 rounded-xl bg-amber-50/60 border border-amber-200/70 flex items-center justify-between gap-2 text-xs">' +
+              '<div class="min-w-0">' +
+                '<div class="font-bold text-slate-900 truncate">' + item.nama + '</div>' +
+                '<div class="text-[10px] text-slate-600 truncate">Tujuan: ' + item.alamat + '</div>' +
+              '</div>' +
+              '<span class="px-2 py-0.5 rounded-md bg-white border border-amber-200 text-[10px] font-bold text-amber-800 shrink-0">Kembali: ' + formatTanggalIndo(item.tglMasuk) + '</span>' +
+            '</div>';
+          }).join("");
+        }
+      }
+
+      // Render Grafik Statistik Perizinan per Pelatihan
+      renderChartIzinPerPelatihan();
 
       // 5 Permohonan Terbaru
       var listEl = document.getElementById("listPermohonanTerbaru");
@@ -1974,9 +2240,125 @@
     }
 
     // =========================================================================
-    // TAB PENGAJUAN IZIN (VERIFIKASI, WA PESERTA, EKSPOR EXCEL & PDF)
+    // TAB PENGAJUAN IZIN (VERIFIKASI, NOTIFIKASI WA, EKSPOR EXCEL & PDF)
     // =========================================================================
-    function getFilteredPerizinan() {
+    function renderTabelPengajuanAdmin() {
+      var tbody = document.getElementById("tbodyPengajuanAdmin");
+      if (!tbody) return;
+
+      var q = (document.getElementById("filterCariIzin").value || "").toLowerCase();
+      var st = document.getElementById("filterStatusIzin").value;
+
+      var list = statePerizinan.filter(function(item) {
+        var matchText = !q ||
+          item.nama.toLowerCase().indexOf(q) !== -1 ||
+          item.idIzin.toLowerCase().indexOf(q) !== -1 ||
+          item.pelatihan.toLowerCase().indexOf(q) !== -1;
+        var matchStatus = (st === "SEMUA") || (item.status === st);
+        return matchText && matchStatus;
+      });
+
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400">Tidak ada data pengajuan izin yang sesuai filter.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(function(item) {
+        var badge = "bg-amber-100 text-amber-800";
+        if (item.status === "Disetujui") badge = "bg-emerald-100 text-emerald-800";
+        else if (item.status === "Ditolak" || item.status === "Non Aktif") badge = "bg-rose-100 text-rose-800";
+
+        var tombolAksi = "";
+        if (item.status === "Menunggu Persetujuan") {
+          tombolAksi = '<div class="inline-flex flex-wrap justify-end gap-1.5">' +
+            '<button onclick="ubahStatusPengajuan(\'' + item.idIzin + '\', \'Disetujui\')" title="Setujui Permohonan" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer">Setujui</button>' +
+            '<button onclick="ubahStatusPengajuan(\'' + item.idIzin + '\', \'Ditolak\')" title="Tolak Permohonan" class="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold cursor-pointer">Tolak</button>' +
+          '</div>';
+        } else if (item.status === "Disetujui") {
+          tombolAksi = '<div class="inline-flex flex-wrap justify-end gap-1.5">' +
+            '<button onclick="kirimWaKePeserta(\'' + item.idIzin + '\')" class="px-2.5 py-1 rounded-lg bg-green-100 hover:bg-green-200 text-green-800 font-semibold cursor-pointer">WA</button>' +
+            '<button onclick="bukaPratinjauCetak(\'' + item.idIzin + '\')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer">A4</button>' +
+            '<button onclick="unduhPdfLangsungById(\'' + item.idIzin + '\')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold cursor-pointer">PDF</button>' +
+          '</div>';
+        } else {
+          tombolAksi = '<button onclick="kirimWaKePeserta(\'' + item.idIzin + '\')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer">Kirim WA</button>';
+        }
+
+        return '<tr class="hover:bg-slate-50/70">' +
+          '<td class="py-3 px-3 align-top"><div class="font-mono font-bold text-slate-900">' + item.idIzin + '</div><div class="text-[11px] text-slate-400">' + item.timestamp + '</div></td>' +
+          '<td class="py-3 px-3 align-top"><div class="font-bold text-slate-900">' + item.nama + '</div><div class="text-[11px] text-slate-500">' + item.pelatihan + '</div></td>' +
+          '<td class="py-3 px-3 align-top"><div class="text-slate-700">Keluar: <strong>' + formatTanggalIndo(item.tglKeluar) + '</strong></div><div class="text-slate-700">Masuk: <strong>' + formatTanggalIndo(item.tglMasuk) + '</strong></div></td>' +
+          '<td class="py-3 px-3 align-top max-w-xs"><div class="font-semibold text-slate-800">' + item.alamat + '</div><div class="text-[11px] text-slate-500 mt-0.5">' + item.kepentingan + '</div></td>' +
+          '<td class="py-3 px-3 align-top"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ' + badge + '">' + item.status + '</span></td>' +
+          '<td class="py-3 px-3 align-top text-right">' + tombolAksi + '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function ubahStatusPengajuan(idIzin, statusBaru, tanpaPopupWa) {
+      var item = statePerizinan.find(function(x) { return x.idIzin === idIzin; });
+      if (!item) return;
+
+      item.status = statusBaru;
+      var nowStr = new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+      aktivitasSesiAdmin.unshift({
+        timestamp: nowStr,
+        idIzin: idIzin,
+        nama: item.nama,
+        status: statusBaru
+      });
+
+      renderRingkasanDashboard();
+      renderTabelPengajuanAdmin();
+      renderDaftarSuratSiapCetak();
+
+      callBackendGas("updateStatusIzin", { idIzin: idIzin, statusBaru: statusBaru, linkSuratBaru: null });
+
+      if (tanpaPopupWa) {
+        showToast("Status surat " + idIzin + " diubah menjadi " + statusBaru + ".", "OK");
+        return;
+      }
+
+      Swal.fire({
+        icon: statusBaru === "Disetujui" ? "success" : "info",
+        title: "Status Diperbarui: " + statusBaru,
+        text: "Kirim notifikasi WhatsApp otomatis ke " + item.nama + " sekarang?",
+        showCancelButton: true,
+        confirmButtonText: "Kirim WA ke Peserta",
+        cancelButtonText: "Nanti Saja",
+        confirmButtonColor: "#16a34a"
+      }).then(function(res) {
+        if (res.isConfirmed) {
+          kirimWaKePeserta(idIzin);
+        }
+      });
+    }
+
+    function kirimWaKePeserta(idIzin) {
+      var item = statePerizinan.find(function(x) { return x.idIzin === idIzin; });
+      if (!item) return;
+
+      var waTarget = normalisasiNomorWa(item.hp);
+      if (!waTarget) {
+        Swal.fire({ icon: "warning", title: "Nomor WA Tidak Tersedia", text: "Nomor HP peserta belum tercatat.", confirmButtonColor: "#0f172a" });
+        return;
+      }
+
+      var statusText = item.status === "Disetujui"
+        ? "*DISETUJUI*. Silakan buka portal perizinan pada menu *Riwayat Saya* menggunakan NIK Anda untuk mengunduh PDF Surat Izin (2 rangkap)."
+        : "*" + item.status.toUpperCase() + "*.";
+
+      var pesan = "Halo *" + item.nama + "*,%0A%0A" +
+        "Permohonan Izin Keluar Asrama BBPVP Semarang Anda dengan nomor *" + item.idIzin + "* telah dinyatakan " + statusText + "%0A%0A" +
+        "- *Jadwal Keluar:* " + formatTanggalIndo(item.tglKeluar) + "%0A" +
+        "- *Jadwal Masuk:* " + formatTanggalIndo(item.tglMasuk) + "%0A" +
+        "- *Tujuan:* " + encodeURIComponent(item.alamat) + "%0A%0A" +
+        "Terima kasih.%0A_Admin Asrama BBPVP Semarang_";
+
+      window.open("https://wa.me/" + waTarget + "?text=" + pesan, "_blank");
+    }
+
+    function getFilteredPerizinanList() {
       var q = (document.getElementById("filterCariIzin").value || "").toLowerCase();
       var st = document.getElementById("filterStatusIzin").value;
       return statePerizinan.filter(function(item) {
@@ -1989,114 +2371,27 @@
       });
     }
 
-    function renderTabelPengajuanAdmin() {
-      var tbody = document.getElementById("tbodyPengajuanAdmin");
-      var list = getFilteredPerizinan();
-
-      if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400">Tidak ada data pengajuan izin yang sesuai filter.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = list.map(function(item) {
-        var badge = "bg-amber-100 text-amber-800";
-        if (item.status === "Disetujui") badge = "bg-emerald-100 text-emerald-800";
-        else if (item.status === "Ditolak" || item.status === "Non Aktif") badge = "bg-rose-100 text-rose-800";
-
-        var aksiBtns = '<div class="inline-flex flex-wrap justify-end gap-1.5">' +
-          '<button onclick="ubahStatusPengajuan(\'' + item.idIzin + '\', \'Disetujui\', false)" title="Setujui Izin" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer">&#10003;</button>' +
-          '<button onclick="ubahStatusPengajuan(\'' + item.idIzin + '\', \'Ditolak\', false)" title="Tolak Izin" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold cursor-pointer">&#10005;</button>' +
-          '<button onclick="kirimWaKePeserta(\'' + item.idIzin + '\')" title="Kirim WhatsApp ke Peserta" class="px-2.5 py-1 rounded-lg bg-green-100 hover:bg-green-200 text-green-800 font-semibold cursor-pointer">WA</button>' +
-          '<button onclick="bukaPratinjauCetak(\'' + item.idIzin + '\')" title="Pratinjau Surat A4" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer">Surat</button>' +
-        '</div>';
-
-        return '<tr class="hover:bg-slate-50/70">' +
-          '<td class="py-3 px-3 align-top"><div class="font-mono font-bold text-slate-800">' + item.idIzin + '</div><div class="text-[11px] text-slate-400">' + item.timestamp + '</div></td>' +
-          '<td class="py-3 px-3 align-top"><div class="font-bold text-slate-900">' + item.nama + '</div><div class="text-[11px] text-slate-500">' + item.pelatihan + '</div></td>' +
-          '<td class="py-3 px-3 align-top"><div>Keluar: <strong>' + formatTanggalIndo(item.tglKeluar) + '</strong></div><div>Masuk: <strong>' + formatTanggalIndo(item.tglMasuk) + '</strong></div></td>' +
-          '<td class="py-3 px-3 align-top max-w-xs"><div class="font-medium text-slate-800">' + item.alamat + '</div><div class="text-[11px] text-slate-500 mt-0.5">' + item.kepentingan + '</div></td>' +
-          '<td class="py-3 px-3 align-top"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ' + badge + '">' + item.status + '</span></td>' +
-          '<td class="py-3 px-3 align-top text-right">' + aksiBtns + '</td>' +
-        '</tr>';
-      }).join("");
-    }
-
-    function ubahStatusPengajuan(idIzin, statusBaru, skipWaPrompt) {
-      var item = statePerizinan.find(function(x) { return x.idIzin === idIzin; });
-      if (!item) return;
-
-      item.status = statusBaru;
-      aktivitasSesiAdmin.unshift({
-        timestamp: "Baru saja",
-        idIzin: idIzin,
-        nama: item.nama,
-        status: statusBaru,
-        petugas: "Administrator"
-      });
-
-      renderRingkasanDashboard();
-      renderTabelPengajuanAdmin();
-      renderDaftarSuratSiapCetak();
-      showToast("Status " + idIzin + " diperbarui menjadi " + statusBaru, "OK");
-
-      callBackendGas("updateStatusIzin", { idIzin: idIzin, statusBaru: statusBaru, linkSuratBaru: null });
-
-      if (!skipWaPrompt) {
-        Swal.fire({
-          icon: "success",
-          title: "Status Diperbarui: " + statusBaru,
-          text: "Apakah Anda ingin mengirim pemberitahuan status via WhatsApp ke " + item.nama + "?",
-          showCancelButton: true,
-          confirmButtonText: "Kirim WA ke Peserta",
-          cancelButtonText: "Nanti Saja",
-          confirmButtonColor: "#16a34a"
-        }).then(function(res) {
-          if (res.isConfirmed) {
-            kirimWaKePeserta(idIzin);
-          }
-        });
-      }
-    }
-
-    function kirimWaKePeserta(idIzin) {
-      var item = statePerizinan.find(function(x) { return x.idIzin === idIzin; });
-      if (!item) return;
-      var waNum = normalisasiNomorWa(item.hp);
-      if (!waNum) {
-        Swal.fire({ icon: "warning", title: "Nomor HP Kosong", text: "Peserta ini tidak memiliki nomor WhatsApp yang valid.", confirmButtonColor: "#0f172a" });
-        return;
-      }
-
-      var pesan = "Halo *" + item.nama + "*,%0A%0A" +
-        "Informasi status *Permohonan Izin Keluar Asrama BBPVP Semarang*:%0A" +
-        "- *ID Izin:* " + item.idIzin + "%0A" +
-        "- *Status:* *" + item.status.toUpperCase() + "*%0A" +
-        "- *Jadwal:* " + formatTanggalIndo(item.tglKeluar) + " s.d. " + formatTanggalIndo(item.tglMasuk) + "%0A%0A" +
-        (item.status === "Disetujui" ? "Silakan unduh & cetak Surat Izin (2 rangkap) melalui portal perizinan asrama untuk ditunjukkan ke Pos Security. Terima kasih." : "Terima kasih.");
-
-      window.open("https://wa.me/" + waNum + "?text=" + pesan, "_blank");
-    }
-
     function eksporRekapExcel() {
-      var list = getFilteredPerizinan();
+      var list = getFilteredPerizinanList();
       if (list.length === 0) {
-        Swal.fire({ icon: "info", title: "Data Kosong", text: "Tidak ada data untuk diekspor ke Excel.", confirmButtonColor: "#0f172a" });
+        Swal.fire({ icon: "warning", title: "Data Kosong", text: "Tidak ada data perizinan untuk diekspor.", confirmButtonColor: "#0f172a" });
         return;
       }
 
-      var rows = list.map(function(x, i) {
+      var rows = list.map(function(item, idx) {
         return {
-          "No": i + 1,
-          "ID Izin": x.idIzin,
-          "Waktu Pengajuan": x.timestamp,
-          "Nama Peserta": x.nama,
-          "Program Pelatihan": x.pelatihan,
-          "Tanggal Keluar": formatTanggalIndo(x.tglKeluar),
-          "Tanggal Masuk": formatTanggalIndo(x.tglMasuk),
-          "Alamat Tujuan": x.alamat,
-          "Nomor HP": x.hp,
-          "Kepentingan": x.kepentingan,
-          "Status": x.status
+          "No": idx + 1,
+          "ID Izin": item.idIzin,
+          "Waktu Pengajuan": item.timestamp,
+          "NIK": item.nik,
+          "Nama Peserta": item.nama,
+          "Program Pelatihan": item.pelatihan,
+          "Tanggal Keluar": formatTanggalIndo(item.tglKeluar),
+          "Tanggal Masuk": formatTanggalIndo(item.tglMasuk),
+          "Alamat Tujuan": item.alamat,
+          "Nomor HP": item.hp,
+          "Kepentingan": item.kepentingan,
+          "Status": item.status
         };
       });
 
@@ -2108,64 +2403,97 @@
     }
 
     function eksporRekapPdf() {
-      var list = getFilteredPerizinan();
+      var list = getFilteredPerizinanList();
       if (list.length === 0) {
-        Swal.fire({ icon: "info", title: "Data Kosong", text: "Tidak ada data untuk diekspor ke PDF.", confirmButtonColor: "#0f172a" });
+        Swal.fire({ icon: "warning", title: "Data Kosong", text: "Tidak ada data perizinan untuk diekspor.", confirmButtonColor: "#0f172a" });
         return;
       }
 
-      var overlay = document.createElement("div");
-      overlay.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;background:#ffffff;z-index:9999;overflow:auto;padding:20px;";
-
-      var rowsHtml = list.map(function(x, i) {
+      var rowsHtml = list.map(function(item, idx) {
         return '<tr>' +
-          '<td style="border:1px solid #cbd5e1;padding:5px;text-align:center;">' + (i + 1) + '</td>' +
-          '<td style="border:1px solid #cbd5e1;padding:5px;font-family:monospace;">' + x.idIzin + '</td>' +
-          '<td style="border:1px solid #cbd5e1;padding:5px;font-weight:bold;">' + x.nama + '</td>' +
-          '<td style="border:1px solid #cbd5e1;padding:5px;">' + x.pelatihan + '</td>' +
-          '<td style="border:1px solid #cbd5e1;padding:5px;">' + formatTanggalIndo(x.tglKeluar) + ' - ' + formatTanggalIndo(x.tglMasuk) + '</td>' +
-          '<td style="border:1px solid #cbd5e1;padding:5px;">' + x.alamat + ' (' + x.kepentingan + ')</td>' +
-          '<td style="border:1px solid #cbd5e1;padding:5px;font-weight:bold;">' + x.status + '</td>' +
+          '<td style="border:1px solid #475569;padding:5px 4px;text-align:center;word-break:break-word;">' + (idx + 1) + '</td>' +
+          '<td style="border:1px solid #475569;padding:5px 5px;font-family:monospace;font-size:8pt;word-break:break-word;">' + item.idIzin + '</td>' +
+          '<td style="border:1px solid #475569;padding:5px 6px;font-weight:700;word-break:break-word;">' + item.nama + '</td>' +
+          '<td style="border:1px solid #475569;padding:5px 6px;word-break:break-word;">' + item.pelatihan + '</td>' +
+          '<td style="border:1px solid #475569;padding:5px 6px;word-break:break-word;">' + formatTanggalIndo(item.tglKeluar) + ' s.d.<br>' + formatTanggalIndo(item.tglMasuk) + '</td>' +
+          '<td style="border:1px solid #475569;padding:5px 6px;word-break:break-word;">' + item.alamat + '<br><span style="color:#475569;">(' + item.kepentingan + ')</span></td>' +
+          '<td style="border:1px solid #475569;padding:5px 5px;font-weight:700;text-align:center;word-break:break-word;">' + item.status + '</td>' +
         '</tr>';
       }).join("");
 
-      overlay.innerHTML = '<div id="rekapPdfContent" style="font-family:Arial,sans-serif;color:#0f172a;width:1040px;margin:0 auto;">' +
-        '<div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;">' +
-          '<div style="font-size:14px;font-weight:bold;">REKAPITULASI PERIZINAN KELUAR ASRAMA PESERTA PELATIHAN</div>' +
-          '<div style="font-size:12px;font-weight:bold;">BALAI BESAR PELATIHAN VOKASI DAN PRODUKTIVITAS (BBPVP) SEMARANG</div>' +
+      var wrap = document.createElement("div");
+      wrap.style.cssText = "position:fixed;top:0;left:0;width:275mm;background:#ffffff;color:#000000;font-family:Arial,sans-serif;padding:4mm;z-index:99999;box-sizing:border-box;";
+      wrap.innerHTML =
+        '<div style="text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px;">' +
+          '<div style="font-size:12pt;font-weight:800;">REKAPITULASI PERIZINAN KELUAR ASRAMA PESERTA PELATIHAN</div>' +
+          '<div style="font-size:9.5pt;font-weight:700;margin-top:2px;">BALAI BESAR PELATIHAN VOKASI DAN PRODUKTIVITAS (BBPVP) SEMARANG</div>' +
         '</div>' +
-        '<table style="width:100%;border-collapse:collapse;font-size:10px;">' +
-          '<thead><tr style="background:#f1f5f9;">' +
-            '<th style="border:1px solid #cbd5e1;padding:6px;">No</th>' +
-            '<th style="border:1px solid #cbd5e1;padding:6px;">ID Izin</th>' +
-            '<th style="border:1px solid #cbd5e1;padding:6px;">Nama Peserta</th>' +
-            '<th style="border:1px solid #cbd5e1;padding:6px;">Pelatihan</th>' +
-            '<th style="border:1px solid #cbd5e1;padding:6px;">Jadwal</th>' +
-            '<th style="border:1px solid #cbd5e1;padding:6px;">Tujuan &amp; Keperluan</th>' +
-            '<th style="border:1px solid #cbd5e1;padding:6px;">Status</th>' +
-          '</tr></thead>' +
+        '<table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:8.2pt;border:1.5px solid #475569;">' +
+          '<colgroup>' +
+            '<col style="width:3.5%;">' +
+            '<col style="width:14.5%;">' +
+            '<col style="width:16%;">' +
+            '<col style="width:18%;">' +
+            '<col style="width:14%;">' +
+            '<col style="width:24.5%;">' +
+            '<col style="width:9.5%;">' +
+          '</colgroup>' +
+          '<thead>' +
+            '<tr style="background:#e2e8f0;font-weight:700;">' +
+              '<th style="border:1px solid #475569;padding:6px 4px;text-align:center;">No</th>' +
+              '<th style="border:1px solid #475569;padding:6px 5px;">ID Izin</th>' +
+              '<th style="border:1px solid #475569;padding:6px 6px;">Nama Peserta</th>' +
+              '<th style="border:1px solid #475569;padding:6px 6px;">Pelatihan</th>' +
+              '<th style="border:1px solid #475569;padding:6px 6px;">Jadwal</th>' +
+              '<th style="border:1px solid #475569;padding:6px 6px;">Tujuan &amp; Keperluan</th>' +
+              '<th style="border:1px solid #475569;padding:6px 5px;text-align:center;">Status</th>' +
+            '</tr>' +
+          '</thead>' +
           '<tbody>' + rowsHtml + '</tbody>' +
-        '</table>' +
-      '</div>';
+        '</table>';
 
-      document.body.appendChild(overlay);
-      var targetEl = document.getElementById("rekapPdfContent");
+      document.body.appendChild(wrap);
 
       html2pdf().set({
-        margin: 8,
+        margin: [8, 10, 8, 10],
         filename: "Rekap_Perizinan_Asrama_BBPVP.pdf",
         image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, scrollX: 0, scrollY: 0 },
+        html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
         jsPDF: { unit: "mm", format: "a4", orientation: "landscape" }
-      }).from(targetEl).save().then(function() {
-        document.body.removeChild(overlay);
+      }).from(wrap).save().then(function() {
+        document.body.removeChild(wrap);
         showToast("Rekap PDF berhasil diunduh.", "OK");
       });
     }
 
     // =========================================================================
-    // TAB DATA PESERTA (CRUD LENGKAP + AUTO ID PESERTA)
+    // TAB DATA PESERTA (CRUD LENGKAP + AUTO ID PESERTA + KARTU STATISTIK FILTER)
     // =========================================================================
+    function updateKartuStatistikPeserta(filteredList) {
+      var total = filteredList.length;
+      var putra = filteredList.filter(function(p) { return String(p.jenisKelamin).toUpperCase() === "L"; }).length;
+      var putri = filteredList.filter(function(p) { return String(p.jenisKelamin).toUpperCase() === "P"; }).length;
+      var aktif = filteredList.filter(function(p) { return String(p.status).toLowerCase() === "aktif"; }).length;
+      var nonAktif = total - aktif;
+
+      var programSet = new Set();
+      filteredList.forEach(function(p) {
+        if (p.pelatihan) programSet.add(String(p.pelatihan).trim());
+      });
+
+      var elTotal = document.getElementById("cardPesertaTotal");
+      var elAktifSub = document.getElementById("cardPesertaAktifSub");
+      var elPutra = document.getElementById("cardPesertaPutra");
+      var elPutri = document.getElementById("cardPesertaPutri");
+      var elProgram = document.getElementById("cardPesertaProgram");
+
+      if (elTotal) elTotal.textContent = total;
+      if (elAktifSub) elAktifSub.textContent = aktif + " Aktif • " + nonAktif + " Non Aktif";
+      if (elPutra) elPutra.textContent = putra;
+      if (elPutri) elPutri.textContent = putri;
+      if (elProgram) elProgram.textContent = programSet.size;
+    }
+
     function renderTabelPesertaAdmin() {
       var tbody = document.getElementById("tbodyPesertaAdmin");
       var q = (document.getElementById("filterCariPeserta").value || "").toLowerCase();
@@ -2180,6 +2508,8 @@
         var matchGender = (g === "SEMUA") || (String(p.jenisKelamin).toUpperCase() === g);
         return matchText && matchGender;
       });
+
+      updateKartuStatistikPeserta(list);
 
       if (list.length === 0) {
         tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400">Tidak ada data peserta yang cocok.</td></tr>';
@@ -2236,6 +2566,10 @@
       document.getElementById("crudPesertaNik").value = "";
       document.getElementById("crudPesertaNama").value = "";
       document.getElementById("crudPesertaPelatihan").value = "";
+      document.getElementById("crudPesertaTempat").value = "";
+      document.getElementById("crudPesertaTglLahir").value = "";
+      document.getElementById("crudPesertaEmail").value = "";
+      document.getElementById("crudPesertaOrtu").value = "";
       document.getElementById("crudPesertaHp").value = "";
       document.getElementById("crudPesertaAlamat").value = "";
       document.getElementById("crudPesertaStatus").value = "Aktif";
@@ -2257,6 +2591,10 @@
       document.getElementById("crudPesertaNik").value = p.nik;
       document.getElementById("crudPesertaNama").value = p.nama;
       document.getElementById("crudPesertaPelatihan").value = p.pelatihan;
+      document.getElementById("crudPesertaTempat").value = (p.tempat && p.tempat !== "-") ? p.tempat : "";
+      document.getElementById("crudPesertaTglLahir").value = (p.tglLahir && p.tglLahir !== "-") ? p.tglLahir : "";
+      document.getElementById("crudPesertaEmail").value = (p.email && p.email !== "-") ? p.email : "";
+      document.getElementById("crudPesertaOrtu").value = (p.namaOrangTua && p.namaOrangTua !== "-") ? p.namaOrangTua : "";
       document.getElementById("crudPesertaHp").value = p.hp;
       document.getElementById("crudPesertaAlamat").value = p.alamat || "";
       document.getElementById("crudPesertaStatus").value = p.status || "Aktif";
@@ -2272,6 +2610,10 @@
         nik: document.getElementById("crudPesertaNik").value.trim(),
         nama: document.getElementById("crudPesertaNama").value.trim().toUpperCase(),
         pelatihan: document.getElementById("crudPesertaPelatihan").value.trim(),
+        tempat: document.getElementById("crudPesertaTempat").value.trim() || "-",
+        tglLahir: document.getElementById("crudPesertaTglLahir").value.trim() || "-",
+        email: document.getElementById("crudPesertaEmail").value.trim() || "-",
+        namaOrangTua: document.getElementById("crudPesertaOrtu").value.trim() || "-",
         hp: document.getElementById("crudPesertaHp").value.trim(),
         alamat: document.getElementById("crudPesertaAlamat").value.trim() || "-",
         status: document.getElementById("crudPesertaStatus").value
@@ -2322,6 +2664,139 @@
           callBackendGas("hapusPeserta", { idPeserta: idPeserta });
         }
       });
+    }
+
+    // =========================================================================
+    // IMPORT MASSAL PESERTA DARI EXCEL (.XLSX / .CSV)
+    // =========================================================================
+    function unduhTemplateExcelPeserta() {
+      var contohData = [
+        {
+          "ID Peserta": "L-0033",
+          "NIK": "3374010101010001",
+          "Nama Lengkap": "CONTOH PESERTA PUTRA",
+          "Pelatihan": "Generative AI Specialist",
+          "Nomor HP": "081234567890",
+          "Tempat Lahir": "Semarang",
+          "Tanggal Lahir": "15-08-2002",
+          "Jenis Kelamin": "L",
+          "Alamat": "Jl. Brigjen Sudiarto No. 118, Semarang",
+          "Email": "peserta.putra@email.com",
+          "Nama Orang Tua": "Bapak Sulaiman",
+          "Status Peserta": "Aktif"
+        },
+        {
+          "ID Peserta": "P-0034",
+          "NIK": "3374020202020002",
+          "Nama Lengkap": "CONTOH PESERTA PUTRI",
+          "Pelatihan": "Digital Office Administration",
+          "Nomor HP": "085678901234",
+          "Tempat Lahir": "Kendal",
+          "Tanggal Lahir": "22-04-2003",
+          "Jenis Kelamin": "P",
+          "Alamat": "Jl. Pemuda No. 10, Semarang",
+          "Email": "peserta.putri@email.com",
+          "Nama Orang Tua": "Ibu Siti Aminah",
+          "Status Peserta": "Aktif"
+        }
+      ];
+
+      var ws = XLSX.utils.json_to_sheet(contohData);
+      var wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Data Peserta");
+      XLSX.writeFile(wb, "Template_Import_Peserta_BBPVP.xlsx");
+      showToast("Template Excel berhasil diunduh.", "OK");
+    }
+
+    function handleFileImportExcelPeserta(event) {
+      var file = event.target.files && event.target.files[0];
+      event.target.value = "";
+      if (!file) return;
+
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          var data = new Uint8Array(e.target.result);
+          var workbook = XLSX.read(data, { type: "array" });
+          var firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          var jsonRows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+
+          if (!jsonRows || jsonRows.length === 0) {
+            Swal.fire({ icon: "warning", title: "File Kosong", text: "Tidak ditemukan baris data di dalam file Excel tersebut.", confirmButtonColor: "#0f172a" });
+            return;
+          }
+
+          var mappedList = jsonRows.map(function(row) {
+            var rawTgl = row["Tanggal Lahir"] || row["Tgl Lahir"] || row["tglLahir"] || "-";
+            if (typeof rawTgl === "number") {
+              var parsedDate = XLSX.SSF.parse_date_code(rawTgl);
+              if (parsedDate) {
+                rawTgl = String(parsedDate.d).padStart(2, "0") + "-" + String(parsedDate.m).padStart(2, "0") + "-" + parsedDate.y;
+              }
+            }
+            return {
+              id: String(row["ID Peserta"] || row["ID"] || row["id"] || "").trim(),
+              nik: String(row["NIK"] || row["nik"] || "").replace(/[^0-9]/g, "").trim(),
+              nama: String(row["Nama Lengkap"] || row["Nama"] || row["nama"] || "").trim().toUpperCase(),
+              pelatihan: String(row["Pelatihan"] || row["Program Pelatihan"] || row["pelatihan"] || "").trim(),
+              hp: String(row["Nomor HP"] || row["No HP"] || row["HP"] || row["hp"] || "").trim(),
+              tempat: String(row["Tempat Lahir"] || row["Tempat"] || row["tempat"] || "-").trim() || "-",
+              tglLahir: String(rawTgl || "-").trim() || "-",
+              jenisKelamin: String(row["Jenis Kelamin"] || row["Gender"] || row["L/P"] || "L").trim().toUpperCase(),
+              alamat: String(row["Alamat"] || row["alamat"] || "-").trim(),
+              email: String(row["Email"] || row["email"] || "-").trim() || "-",
+              namaOrangTua: String(row["Nama Orang Tua"] || row["Nama Orangtua"] || row["Orang Tua"] || row["Orangtua"] || "-").trim() || "-",
+              status: String(row["Status Peserta"] || row["Status"] || "Aktif").trim() || "Aktif"
+            };
+          }).filter(function(item) {
+            return item.nik && item.nama && item.pelatihan;
+          });
+
+          if (mappedList.length === 0) {
+            Swal.fire({
+              icon: "error",
+              title: "Format Kolom Tidak Sesuai",
+              text: "Pastikan file Excel memiliki kolom: NIK, Nama Lengkap, dan Pelatihan (gunakan tombol Template Excel sebagai acuan).",
+              confirmButtonColor: "#0f172a"
+            });
+            return;
+          }
+
+          Swal.fire({
+            icon: "question",
+            title: "Konfirmasi Import Massal",
+            html: "Ditemukan <strong>" + mappedList.length + " data peserta</strong> valid dari file <em>" + file.name + "</em>.<br><span class='text-xs text-slate-500'>NIK yang sudah terdaftar otomatis dilewati agar tidak duplikat.</span>",
+            showCancelButton: true,
+            confirmButtonText: "Import Sekarang",
+            cancelButtonText: "Batal",
+            confirmButtonColor: "#16a34a"
+          }).then(function(res) {
+            if (res.isConfirmed) {
+              Swal.fire({ title: "Mengimpor Data...", text: "Mohon tunggu, sedang menyimpan ke Google Sheets.", allowOutsideClick: false, didOpen: function() { Swal.showLoading(); } });
+
+              callBackendGas("importPesertaMassal", { listPeserta: mappedList }, function(resp) {
+                if (resp && resp.insertedItems && resp.insertedItems.length > 0) {
+                  statePeserta = statePeserta.concat(resp.insertedItems);
+                }
+                renderTabelPesertaAdmin();
+                renderRingkasanDashboard();
+
+                Swal.fire({
+                  icon: "success",
+                  title: "Import Excel Selesai!",
+                  html: "Berhasil ditambahkan: <strong>" + (resp.insertedCount || 0) + " peserta</strong>.<br>Dilewati (duplikat / tidak lengkap): <strong>" + (resp.skippedCount || 0) + " baris</strong>.",
+                  confirmButtonColor: "#0f172a"
+                });
+              }, function(err) {
+                Swal.fire({ icon: "error", title: "Gagal Import Excel", text: err.message, confirmButtonColor: "#0f172a" });
+              });
+            }
+          });
+        } catch (errParse) {
+          Swal.fire({ icon: "error", title: "Gagal Membaca File", text: errParse.message, confirmButtonColor: "#0f172a" });
+        }
+      };
+      reader.readAsArrayBuffer(file);
     }
 
     // =========================================================================
